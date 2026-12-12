@@ -1,1654 +1,869 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buku Kenangan — Selamat Menjadi Warga! 🇮🇩</title>
-<meta name="theme-color" content="#7a0c1e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='50' fill='%23e4032e'/><rect y='50' width='100' height='50' fill='white'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-/* ============ PALET MERAH PUTIH + NUSANTARA ============ */
-:root{
-  --red:#d90429; --red-bright:#ef233c; --red-deep:#8d0801; --maroon:#590d22; --maroon2:#7a0c1e;
-  --gold:#f2b705; --gold2:#ffd166;
-  --green:#2f9e44; --green-deep:#123524; --green-soft:#74c69d;
-  --blue:#1d6fa5; --blue-soft:#74c0fc;
-  --cream:#fdf6e9; --paper:#fffdf6; --kraft:#efe3c8; --kraft2:#e3d2ac;
-  --ink:#2b2118; --ink-soft:#6b5b45; --slate:#3a4150;
-  --success:#2f9e44; --warning:#f2b705; --danger:#d90429; --info:#1d6fa5;
-  --accent:#d90429; --accent2:#ef233c;
-  --nav-h:64px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--red);color:#fff}
-img{display:block;max-width:100%}
-button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
-a{color:inherit}
-section{scroll-margin-top:calc(var(--nav-h) + 12px);position:relative}
-.wrap{width:min(1180px,92%);margin:0 auto;position:relative;z-index:2}
-.hand{font-family:'Caveat',cursive}
-.stampfont{font-family:'Special Elite','Courier New',monospace}
-
-/* scrollbar khas buku */
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:var(--cream)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--red),var(--gold));border-radius:8px;border:2px solid var(--cream)}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--red-bright),var(--gold2))}
-*{scrollbar-width:thin;scrollbar-color:var(--red) var(--cream)}
-
-.grain{position:fixed;inset:-40px;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
-.orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.4;pointer-events:none;transform:translateZ(0);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.14)}100%{transform:translate(-50px,50px) scale(.92)}}
-@media (prefers-reduced-motion:reduce){.orb{animation:none}}
-
-.js .rv{opacity:0;transform:translateY(26px)}
-.js .rv.in{opacity:1;transform:translateY(0);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
-
-/* benang merah di margin kiri */
-#thread{position:fixed;left:20px;top:calc(var(--nav-h) + 18px);bottom:18px;width:3px;z-index:70;pointer-events:none;
-  background:repeating-linear-gradient(180deg,rgba(217,4,41,.18) 0 9px,transparent 9px 16px);border-radius:3px}
-#threadFill{position:absolute;inset:0;transform-origin:top;transform:scaleY(0);border-radius:3px;
-  background:repeating-linear-gradient(180deg,var(--red) 0 9px,transparent 9px 16px);filter:drop-shadow(0 0 4px rgba(217,4,41,.5))}
-@media (max-width:1100px){#thread{display:none}}
-
-/* ============ NAV ============ */
-#nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:80;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,3vw,32px);
-  background:rgba(253,246,233,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:3px double var(--red);box-shadow:0 4px 18px rgba(90,20,20,.08)}
-#progress{position:absolute;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold),var(--red-bright))}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:.95rem;color:var(--ink)}
-.logo svg{width:30px;height:22px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.25);flex:none}
-.logo b{color:var(--red)}
-#navLinks{display:flex;gap:2px;margin-left:auto;align-items:center}
-#navLinks a.nl{position:relative;text-decoration:none;font-size:.85rem;font-weight:700;color:var(--ink-soft);padding:8px 13px;border-radius:10px;transition:.25s}
-#navLinks a.nl:hover{color:var(--red);background:rgba(217,4,41,.07)}
-#navLinks a.nl.act{color:var(--red)}
-#navLinks a.nl.act::after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);border:6px solid transparent;border-bottom:7px solid var(--red)}
-.nav-cta{margin-left:8px;text-decoration:none;font-size:.83rem;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));padding:9px 17px;border-radius:999px;box-shadow:0 4px 14px rgba(217,4,41,.35);transition:.25s;white-space:nowrap}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(217,4,41,.45)}
-.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1.5px solid rgba(43,33,24,.2);background:transparent;color:var(--ink);transition:.25s;flex:none}
-.icon-btn:hover{border-color:var(--red);color:var(--red);background:rgba(217,4,41,.06)}
-.icon-btn svg{width:19px;height:19px}
-#menuBtn{display:none}
-.hidden{display:none!important}
-
-/* ============ SAMPUL / HERO ============ */
-#sampul{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;color:var(--cream);
-  background:
-    radial-gradient(1000px 500px at 12% -8%,rgba(239,35,60,.5),transparent 60%),
-    radial-gradient(900px 520px at 88% 12%,rgba(89,13,34,.9),transparent 65%),
-    radial-gradient(1100px 460px at 50% 118%,rgba(242,183,5,.28),transparent 62%),
-    linear-gradient(180deg,var(--maroon) 0%,var(--maroon2) 45%,var(--red-deep) 100%)}
-#sampul::before{content:"";position:absolute;inset:0;opacity:.1;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 45 Q15 25 30 45 T60 45 T90 45 T120 45' fill='none' stroke='%23ffd166' stroke-width='2'/%3E%3Cpath d='M-15 15 Q0 -5 15 15 T45 15 T75 15 T105 15 T135 15' fill='none' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E")}
-#sampul .orb.s1{width:460px;height:460px;left:-130px;top:12%;background:radial-gradient(circle,rgba(242,183,5,.4),transparent 70%)}
-#sampul .orb.s2{width:500px;height:500px;right:-150px;bottom:6%;background:radial-gradient(circle,rgba(239,35,60,.5),transparent 70%);animation-delay:-11s}
-#bunting{position:absolute;top:var(--nav-h);left:0;right:0;height:52px;z-index:3;pointer-events:none;transform-origin:top center;animation:sway 6s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(.5deg)}50%{transform:rotate(-.5deg)}}
-.hero-inner{padding:calc(var(--nav-h) + 58px) 18px 84px;max-width:860px;position:relative;z-index:4}
-.js [data-stage]{opacity:0;transform:translateY(26px)}
-.js body.ready [data-stage]{opacity:1;transform:translateY(0);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.overline{font-size:.74rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
-.flag-box{position:relative;width:min(560px,90vw);margin:6px auto 4px}
-#flagCv{display:block;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-#stamp{position:absolute;right:-6px;bottom:26px;width:118px;height:118px;background:var(--paper);color:var(--red);border-radius:50%;padding:5px;
-  box-shadow:0 10px 26px rgba(0,0,0,.35);transform:rotate(-12deg);opacity:0}
-#stamp.on{animation:stampIn .55s cubic-bezier(.2,.9,.3,1.2) forwards}
-@keyframes stampIn{0%{opacity:0;transform:rotate(-30deg) scale(2.2)}60%{opacity:1;transform:rotate(-10deg) scale(.94)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
-.hero-title{font-family:'Fraunces',serif;line-height:1.05;font-size:clamp(2.2rem,6.6vw,4.4rem);margin-top:10px}
-.hero-title .l1{display:block;font-style:italic;font-weight:400;color:rgba(253,246,233,.95)}
-.hero-title .l2{display:block;font-weight:900;background:linear-gradient(100deg,var(--gold) 10%,var(--gold2) 45%,#fff6df 70%,var(--gold) 95%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite;padding:.05em 0}
-@keyframes shimmer{to{background-position:220% 0}}
-.hero-sub{margin:16px auto 0;max-width:560px;color:rgba(253,246,233,.85);font-size:clamp(.95rem,1.6vw,1.08rem)}
-.hero-badge{margin-top:18px;display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:.1em;border:1.5px solid rgba(255,209,102,.55);background:rgba(242,183,5,.12);color:var(--gold2);padding:9px 20px;border-radius:999px}
-.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.hero-hint{margin-top:18px;font-family:'Caveat',cursive;font-size:1.3rem;color:rgba(255,209,102,.9)}
-.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;color:rgba(253,246,233,.75);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;z-index:4}
-.cue .mouse{width:24px;height:38px;border:2px solid rgba(253,246,233,.55);border-radius:14px;position:relative}
-.cue .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--gold2);animation:wheel 1.8s ease-in-out infinite}
-@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-.cue:hover{color:var(--gold2)}
-
-/* sobekan kertas */
-.tear{display:block;width:100%;height:64px;position:relative;z-index:2}
-.tear.t-red{background:var(--red-deep)}
-.tear.t-cream{background:var(--cream)}
-.tear.t-kraft{background:var(--kraft)}
-.tear.t-green{background:var(--green-deep)}
-
-/* kepala bab */
-.hal{font-size:.72rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:12px}
-.hal::after{content:"";flex:0 0 60px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 7px,transparent 7px 12px)}
-.sec-head{margin-bottom:42px}
-.sec-head h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.12}
-.sec-head p{margin-top:12px;max-width:600px;color:var(--ink-soft)}
-
-/* ============ SURAT ============ */
-#surat{background:linear-gradient(180deg,#fdf6e9,var(--cream) 55%,#f8efdc);padding:80px 0 90px;overflow:hidden}
-#surat .orb{width:420px;height:420px;right:-140px;top:6%;background:radial-gradient(circle,rgba(242,183,5,.3),transparent 70%);mix-blend-mode:multiply;opacity:.5}
-.letter{position:relative;max-width:720px;margin:0 auto;background:var(--paper);border-radius:6px;padding:clamp(26px,5vw,54px) clamp(22px,5vw,58px) 44px;
-  box-shadow:0 2px 4px rgba(90,50,20,.1),0 24px 60px rgba(90,50,20,.16);transform:rotate(-.5deg);
-  background-image:repeating-linear-gradient(0deg,transparent 0 37px,rgba(29,111,165,.1) 37px 38px)}
-.letter::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,3vw,34px);width:2px;background:rgba(217,4,41,.35)}
-.letter .stitches{position:absolute;top:14px;bottom:14px;left:6px;width:3px;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 15px);opacity:.55;border-radius:3px}
-.letter .to{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--red);margin-bottom:14px}
-.letter p{font-family:'Caveat',cursive;font-size:clamp(1.35rem,2.4vw,1.6rem);line-height:1.5;color:var(--ink);margin-bottom:16px}
-.letter .sign{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.letter .sign .from{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--ink-soft)}
-.seal{width:74px;height:74px;flex:none;filter:drop-shadow(0 6px 12px rgba(141,8,1,.4));transform:rotate(8deg)}
-.tape{position:absolute;top:-12px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-2deg);
-  background:linear-gradient(120deg,rgba(217,4,41,.5),rgba(239,35,60,.4));border-left:1px dashed rgba(255,255,255,.6);border-right:1px dashed rgba(255,255,255,.6);box-shadow:0 2px 5px rgba(90,20,20,.2);z-index:2}
-
-/* ============ PERJALANAN ============ */
-#perjalanan{background:linear-gradient(180deg,#f8efdc,#f5ead2 60%,#f1e3c4);padding:90px 0 100px;overflow:hidden}
-#perjalanan .orb{width:460px;height:460px;left:-160px;bottom:8%;background:radial-gradient(circle,rgba(47,158,68,.22),transparent 70%);mix-blend-mode:multiply;opacity:.6}
-.tl-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,5vw,64px);align-items:start}
-.tl-sticky{position:sticky;top:calc(var(--nav-h) + 28px)}
-#chapBig{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(4.4rem,8vw,7rem);line-height:1;color:var(--red);text-shadow:0 6px 30px rgba(217,4,41,.25);font-variant-numeric:tabular-nums}
-#chapBig.swap{animation:chapIn .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes chapIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-#chapLbl{margin-top:8px;font-size:.76rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
-.tl-sticky .sub{margin-top:18px;font-family:'Caveat',cursive;font-size:1.45rem;color:var(--red-deep);max-width:220px;line-height:1.35}
-.tl-col{position:relative;padding-left:36px}
-.tl-rail{position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:repeating-linear-gradient(180deg,rgba(217,4,41,.2) 0 8px,transparent 8px 14px);border-radius:3px}
-#tlFill{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 14px);transform-origin:top;transform:scaleY(0);border-radius:3px}
-.ms{position:relative;background:var(--paper);border:1px solid rgba(141,8,1,.14);border-radius:16px;padding:20px;display:grid;grid-template-columns:116px 1fr;gap:18px;margin-bottom:24px;box-shadow:0 10px 26px rgba(90,50,20,.1);transition:border-color .4s,transform .4s,box-shadow .4s}
-.ms::before{content:"";position:absolute;left:-32px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--cream);border:2.5px solid rgba(217,4,41,.45);transition:.4s}
-.ms.active{border-color:rgba(217,4,41,.5);transform:translateX(6px);box-shadow:0 16px 34px rgba(141,8,1,.16)}
-.ms.active::before{background:var(--red);box-shadow:0 0 12px rgba(217,4,41,.7);border-color:var(--red-bright)}
-.ms .thumb{border-radius:11px;overflow:hidden;aspect-ratio:1/1.08;border:1px solid rgba(141,8,1,.18)}
-.ms .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.ms:hover .thumb img{transform:scale(1.07)}
-.pstamp{display:inline-block;font-family:'Special Elite',monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--green);border:2px solid var(--green);padding:3px 11px;border-radius:6px;transform:rotate(-2deg);margin-bottom:8px;background:rgba(47,158,68,.06)}
-.ms h3{font-family:'Fraunces',serif;font-size:1.32rem;font-weight:700;margin-bottom:6px}
-.ms p{font-size:.9rem;color:var(--ink-soft)}
-.ms .tags{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap}
-.ms .tags span{font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:4px 11px;border-radius:999px;border:1.5px solid rgba(29,111,165,.4);color:var(--blue);background:rgba(29,111,165,.07)}
-.sumcard{margin-top:34px;background:var(--green-deep);color:var(--cream);border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(18,53,36,.35)}
-.sumcard::before{content:"";position:absolute;inset:0;opacity:.14;background:radial-gradient(400px 200px at 85% 0%,var(--gold),transparent 70%)}
-.sumcard .lbl{font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
-.sumcard blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.5;position:relative;z-index:1}
-.sumcard .src{margin-top:12px;font-size:.74rem;color:rgba(253,246,233,.6)}
-.arsip{margin-top:22px;background:var(--kraft);border:1.5px dashed rgba(107,91,69,.5);border-radius:14px;padding:0;overflow:hidden}
-.arsip summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:10px;color:var(--ink);transition:.2s}
-.arsip summary::-webkit-details-marker{display:none}
-.arsip summary:hover{background:rgba(217,4,41,.06);color:var(--red)}
-.arsip summary::after{content:"▾";margin-left:auto;transition:transform .3s;color:var(--red)}
-.arsip[open] summary::after{transform:rotate(180deg)}
-.arsip .body{padding:4px 22px 20px;font-size:.86rem;color:var(--ink-soft)}
-.arsip ol{padding-left:20px;display:grid;gap:6px;margin:8px 0 12px}
-.arsip .note{font-size:.78rem;background:rgba(242,183,5,.14);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 8px 8px 0}
-
-/* ============ ALBUM ============ */
-#album{background:
-  radial-gradient(rgba(141,8,1,.06) 1.2px,transparent 1.2px),
-  linear-gradient(180deg,#f3e8cf,var(--kraft) 40%,#e9d9b6);
-  background-size:26px 26px,100% 100%;padding:74px 0 90px}
-.album-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-#filterBar{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid rgba(43,33,24,.28);background:rgba(255,253,246,.6);color:var(--ink-soft);font-size:.8rem;font-weight:800;padding:8px 17px;border-radius:999px;transition:.25s}
-.chip:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
-.chip.act{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 6px 16px rgba(217,4,41,.35)}
-#fotoCount{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--red-deep)}
-#grid{columns:4 240px;column-gap:22px}
-.ph-wrap{break-inside:avoid;margin-bottom:26px;will-change:transform}
-.ph-wrap.hide{display:none}
-.polaroid{position:relative;background:var(--paper);padding:11px 11px 14px;border-radius:5px;cursor:zoom-in;
-  box-shadow:0 1px 3px rgba(90,40,10,.14),0 14px 30px rgba(90,40,10,.18);transform:rotate(var(--rot,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.js .polaroid.rv{opacity:0;transform:translateY(30px) rotate(var(--rot,0deg))}
-.js .polaroid.rv.in{opacity:1;transform:rotate(var(--rot,0deg))}
-.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 4px 8px rgba(90,40,10,.12),0 26px 48px rgba(90,40,10,.28);z-index:5}
-.polaroid:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.ptape{position:absolute;top:-11px;left:50%;width:88px;height:26px;transform:translateX(-50%) rotate(-3deg);z-index:2;
-  border-left:1px dashed rgba(255,255,255,.6);border-right:1px dashed rgba(255,255,255,.6);box-shadow:0 2px 5px rgba(90,20,20,.18)}
-.ptape.red{background:linear-gradient(120deg,rgba(217,4,41,.55),rgba(239,35,60,.45))}
-.ptape.gold{background:linear-gradient(120deg,rgba(242,183,5,.6),rgba(255,209,102,.5))}
-.ptape.green{background:linear-gradient(120deg,rgba(47,158,68,.5),rgba(116,198,157,.45))}
-.ph-img{position:relative;overflow:hidden;border-radius:2px;background:linear-gradient(110deg,#eadfc6 30%,#f8f1de 45%,#eadfc6 60%);background-size:220% 100%;animation:skel 1.6s linear infinite}
-@keyframes skel{to{background-position:-220% 0}}
-.ph-img img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
-.r45 .ph-img{aspect-ratio:4/5}.r11 .ph-img{aspect-ratio:1/1}.r34 .ph-img{aspect-ratio:3/2.35}
-.ph-img::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s}
-.polaroid:hover .ph-img::after{transform:translateX(120%)}
-.polaroid figcaption{padding:10px 3px 2px}
-.polaroid .cap{font-family:'Caveat',cursive;font-size:1.3rem;line-height:1.2;color:var(--ink);display:block}
-.polaroid .meta{display:block;margin-top:4px;font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#a08a68}
-.ph-del{position:absolute;top:6px;right:6px;z-index:4;width:26px;height:26px;border-radius:50%;border:none;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.3);opacity:0;transition:.25s}
-.polaroid:hover .ph-del{opacity:1}
-.ph-del:hover{transform:scale(1.15);background:var(--red-bright)}
-.strip{margin-top:54px;background:var(--maroon);padding:24px 0;position:relative;overflow:hidden;border-radius:14px;box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
-.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:9px;z-index:2;background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(253,246,233,.35) 12px 22px)}
-.strip::before{top:7px}.strip::after{bottom:7px}
-#stripTrack{display:flex;gap:14px;width:max-content;animation:marq 44s linear infinite;padding:8px 0}
-.strip:hover #stripTrack{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(-50%)}}
-#stripTrack img{height:118px;width:178px;object-fit:cover;border-radius:4px;border:2px solid rgba(255,209,102,.4);cursor:zoom-in;transition:.3s;flex:none}
-#stripTrack img:hover{transform:scale(1.06);border-color:var(--gold2)}
-@media (prefers-reduced-motion:reduce){#stripTrack{animation:none}}
-
-/* ============ BEKAL (bab hijau paspor) ============ */
-#bekal{background:linear-gradient(180deg,var(--green-deep) 0%,#16402c 55%,#0f2e1f 100%);color:var(--cream);padding:86px 0 100px;overflow:hidden}
-#bekal::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background:repeating-radial-gradient(circle at 50% -20%,transparent 0 34px,var(--gold2) 34px 35px)}
-#bekal .orb.b1{width:460px;height:460px;right:-150px;top:4%;background:radial-gradient(circle,rgba(242,183,5,.3),transparent 70%);mix-blend-mode:screen}
-#bekal .orb.b2{width:420px;height:420px;left:-140px;bottom:10%;background:radial-gradient(circle,rgba(116,198,157,.25),transparent 70%);mix-blend-mode:screen;animation-delay:-13s}
-#bekal .hal{color:var(--gold2)}
-#bekal .hal::after{background:repeating-linear-gradient(90deg,var(--gold2) 0 7px,transparent 7px 12px)}
-#bekal .sec-head p{color:rgba(253,246,233,.7)}
-.sub-h{font-family:'Fraunces',serif;font-weight:700;font-size:1.45rem;margin:52px 0 18px;display:flex;align-items:center;gap:12px}
-.sub-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,209,102,.4),transparent)}
-/* KTP */
-.ktp-row{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(22px,4vw,50px);align-items:center}
-.ktp-scene{perspective:1200px}
-#ktpCard{position:relative;width:100%;aspect-ratio:1.586;border:none;background:none;padding:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-#ktpCard.flip{transform:rotateY(180deg)}
-.ktp-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.45);text-align:left}
-.ktp-front{background:linear-gradient(135deg,#9fc6e8 0%,#c3dcf2 45%,#8fbadf 100%);color:#17324a;padding:14px 16px;display:flex;flex-direction:column}
-.ktp-front::before{content:"";position:absolute;inset:0;opacity:.1;background:radial-gradient(circle at 78% 60%,#17324a 0 60px,transparent 61px),repeating-linear-gradient(45deg,transparent 0 8px,#17324a 8px 9px)}
-.ktp-front .h1{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-align:center}
-.ktp-front .h2{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-align:center;margin-bottom:6px}
-.ktp-front .nik{font-family:'Special Elite',monospace;font-size:clamp(1rem,2.6vw,1.3rem);font-weight:700;letter-spacing:.08em;margin:2px 0 6px}
-.ktp-front .nm{font-weight:800;font-size:clamp(.95rem,2.4vw,1.15rem);text-transform:uppercase;letter-spacing:.03em}
-.ktp-front .rows{display:flex;gap:12px;margin-top:6px;flex:1;min-height:0}
-.ktp-front .info{font-size:.6rem;line-height:1.5;flex:1}
-.ktp-front .info b{display:block;font-size:.66rem}
-.ktp-front .foto{width:64px;flex:none;border-radius:6px;background:linear-gradient(160deg,var(--gold),var(--red));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.6rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
-.ktp-front .wni{margin-top:auto;font-size:.62rem;font-weight:800;letter-spacing:.14em;display:flex;justify-content:space-between}
-.ktp-back{background:linear-gradient(135deg,var(--maroon2),var(--red-deep));color:var(--cream);transform:rotateY(180deg);display:grid;place-items:center;padding:24px;text-align:center}
-.ktp-back p{font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.4}
-.ktp-back small{display:block;margin-top:10px;font-size:.7rem;color:rgba(253,246,233,.65);font-family:'Plus Jakarta Sans'}
-.ktp-note .hand{font-size:1.5rem;color:var(--gold2);line-height:1.4}
-.ktp-note p{margin-top:10px;font-size:.9rem;color:rgba(253,246,233,.75);max-width:420px}
-/* checklist */
-.check-panel{background:rgba(253,246,233,.06);border:1px solid rgba(255,209,102,.25);border-radius:18px;padding:24px;position:relative}
-.check-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.check-head .lbl{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--gold2)}
-.check-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(253,246,233,.14);overflow:hidden}
-#checkBar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--red-bright),var(--gold));transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(242,183,5,.6)}
-#checkLbl{font-variant-numeric:tabular-nums;font-weight:800;font-size:.85rem}
-#checkList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ck{display:flex;gap:12px;align-items:flex-start;background:rgba(253,246,233,.05);border:1.5px solid rgba(253,246,233,.14);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.25s;text-align:left;color:var(--cream);width:100%}
-.ck:hover{border-color:rgba(255,209,102,.5);transform:translateY(-2px)}
-.ck .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid rgba(253,246,233,.4);display:grid;place-items:center;font-size:.8rem;color:#fff;transition:.25s;margin-top:2px}
-.ck.done{border-color:rgba(116,198,157,.6);background:rgba(47,158,68,.14)}
-.ck.done .box{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(47,158,68,.6)}
-.ck b{display:block;font-size:.88rem}
-.ck small{font-size:.72rem;color:rgba(253,246,233,.6);line-height:1.45;display:block}
-.ck.done b{text-decoration:line-through;text-decoration-color:rgba(116,198,157,.8)}
-#checkStamp{position:absolute;right:18px;top:-26px;width:104px;height:104px;background:var(--paper);color:var(--green);border-radius:50%;padding:5px;box-shadow:0 12px 28px rgba(0,0,0,.4);transform:rotate(10deg) scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
-#checkStamp.on{transform:rotate(10deg) scale(1)}
-/* flip cards hak & kewajiban */
-.fk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.flip-card{perspective:900px;background:none;border:none;padding:0;height:172px;text-align:left}
-.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.flip-card.flip .flip-inner{transform:rotateY(180deg)}
-.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column}
-.ff.front{background:rgba(253,246,233,.07);border:1.5px solid rgba(255,209,102,.3);color:var(--cream)}
-.ff.front .pasal{font-family:'Special Elite',monospace;font-size:.68rem;color:var(--gold2);border:1.5px solid rgba(255,209,102,.5);align-self:flex-start;padding:2px 9px;border-radius:6px;margin-bottom:10px}
-.ff.front b{font-size:.95rem;line-height:1.35}
-.ff.front .tap{margin-top:auto;font-size:.66rem;color:rgba(253,246,233,.5);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.ff.back{background:var(--paper);color:var(--ink);transform:rotateY(180deg);font-size:.8rem;line-height:1.5;justify-content:center}
-.ff.back .tag{font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
-.hak .ff.back .tag{color:var(--green)}
-.kwj .ff.back .tag{color:var(--red)}
-.flip-card:hover .ff.front{border-color:var(--gold2)}
-/* pancasila */
-.sila-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.sila{background:rgba(253,246,233,.06);border:1px solid rgba(255,209,102,.22);border-radius:14px;padding:16px 14px;text-align:center;transition:.3s}
-.sila:hover{transform:translateY(-4px);border-color:var(--gold2);background:rgba(242,183,5,.1)}
-.sila .sym{font-size:1.7rem}
-.sila .no{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;color:var(--gold2);margin:4px 0}
-.sila p{font-size:.72rem;line-height:1.45;color:rgba(253,246,233,.8)}
-/* fakta */
-.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.fact{background:rgba(253,246,233,.06);border:1px solid rgba(253,246,233,.14);border-radius:14px;padding:18px;transition:.3s}
-.fact:hover{transform:translateY(-4px);border-color:rgba(116,198,157,.6)}
-.fact .big{font-family:'Fraunces',serif;font-weight:900;font-size:1.6rem;color:var(--green-soft);line-height:1.1}
-.fact p{font-size:.8rem;color:rgba(253,246,233,.75);margin-top:8px}
-/* kuis */
-#quizBox{background:rgba(253,246,233,.06);border:1.5px solid rgba(255,209,102,.3);border-radius:18px;padding:clamp(20px,4vw,32px);max-width:720px}
-.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
-.q-dots{display:flex;gap:6px}
-.q-dots i{width:9px;height:9px;border-radius:50%;background:rgba(253,246,233,.2)}
-.q-dots i.ok{background:var(--green)}
-.q-dots i.no{background:var(--red-bright)}
-.q-dots i.cur{background:var(--gold2);box-shadow:0 0 8px var(--gold)}
-#qText{font-family:'Fraunces',serif;font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:700;line-height:1.35;margin-bottom:18px}
-.q-opts{display:grid;gap:10px}
-.q-opt{text-align:left;background:rgba(253,246,233,.05);border:1.5px solid rgba(253,246,233,.2);color:var(--cream);border-radius:12px;padding:13px 16px;font-size:.92rem;font-weight:600;transition:.2s;display:flex;gap:12px;align-items:center}
-.q-opt .key{width:26px;height:26px;flex:none;border-radius:8px;border:1.5px solid rgba(253,246,233,.35);display:grid;place-items:center;font-size:.75rem;font-weight:800}
-.q-opt:hover:not(:disabled){border-color:var(--gold2);background:rgba(242,183,5,.1);transform:translateX(4px)}
-.q-opt:disabled{cursor:default;opacity:.75}
-.q-opt.right{border-color:var(--green);background:rgba(47,158,68,.22);opacity:1}
-.q-opt.right .key{background:var(--green);border-color:var(--green);color:#fff}
-.q-opt.wrong{border-color:var(--red-bright);background:rgba(239,35,60,.2);opacity:1;animation:shake .4s}
-.q-opt.wrong .key{background:var(--red-bright);border-color:var(--red-bright);color:#fff}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#qExp{margin-top:14px;font-size:.84rem;color:rgba(253,246,233,.8);background:rgba(29,111,165,.2);border-left:3px solid var(--blue-soft);padding:10px 14px;border-radius:0 10px 10px 0;display:none}
-#qExp.on{display:block}
-.q-foot{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.q-best{font-size:.74rem;color:rgba(253,246,233,.55);font-weight:700}
-.q-end{text-align:center;padding:10px 0}
-.q-end .score{font-family:'Fraunces',serif;font-weight:900;font-size:3.4rem;color:var(--gold2);line-height:1}
-.q-end .verdict{font-family:'Special Elite',monospace;font-size:1rem;letter-spacing:.14em;margin:14px auto;display:inline-block;padding:8px 20px;border:2.5px solid;border-radius:8px;transform:rotate(-2deg)}
-.q-end .verdict.pass{color:var(--green-soft);border-color:var(--green-soft)}
-.q-end .verdict.fail{color:var(--gold2);border-color:var(--gold2)}
-.q-end p{font-size:.86rem;color:rgba(253,246,233,.7);margin-bottom:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;font-weight:800;font-size:.92rem;padding:13px 26px;border-radius:999px;transition:.28s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;text-decoration:none}
-.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 22px rgba(217,4,41,.35)}
-.btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(217,4,41,.5)}
-.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}
-.btn.primary:hover::after{transform:translateX(130%)}
-.btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--ink);box-shadow:0 6px 22px rgba(242,183,5,.35)}
-.btn.gold:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(242,183,5,.5)}
-.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(253,246,233,.4)}
-.btn.ghost:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-3px)}
-.btn.ghost-ink{background:transparent;color:var(--ink);border:1.5px solid rgba(43,33,24,.35)}
-.btn.ghost-ink:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px)}
-.btn.block{width:100%}
-.btn:disabled{opacity:.6;cursor:wait;transform:none!important}
-.src-line{margin-top:44px;font-size:.72rem;color:rgba(253,246,233,.45);text-align:center;letter-spacing:.04em}
-
-/* ============ UCAPAN ============ */
-#ucapan{background:linear-gradient(180deg,#fdf6e9,var(--cream) 50%,#f7edda);padding:86px 0 100px;overflow:hidden}
-#ucapan .orb{width:440px;height:440px;right:-150px;top:10%;background:radial-gradient(circle,rgba(217,4,41,.14),transparent 70%);mix-blend-mode:multiply;opacity:.8}
-.msg-grid{display:grid;grid-template-columns:340px 1fr;gap:clamp(24px,4vw,54px);align-items:start}
-.msg-form-panel{position:sticky;top:calc(var(--nav-h) + 24px);background:var(--paper);border:1.5px solid rgba(141,8,1,.18);border-radius:18px;padding:26px;box-shadow:0 16px 40px rgba(90,50,20,.12)}
-.msg-form-panel h3{font-family:'Fraunces',serif;font-size:1.45rem;margin-bottom:4px}
-.msg-form-panel .sub{font-size:.84rem;color:var(--ink-soft);margin-bottom:18px}
-.field{margin-bottom:15px}
-.field label{display:block;font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
-.field input,.field textarea{width:100%;background:#fbf5e6;border:1.5px solid rgba(43,33,24,.2);border-radius:11px;color:var(--ink);padding:12px 14px;font-size:.92rem;transition:.25s;resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(217,4,41,.14);background:#fff}
-.field input::placeholder,.field textarea::placeholder{color:rgba(43,33,24,.35)}
-.field .err{display:none;font-size:.74rem;color:var(--danger);margin-top:5px;font-weight:700}
-.field.bad input,.field.bad textarea{border-color:var(--danger);animation:shake .4s}
-.field.bad .err{display:block}
-.char-row{display:flex;justify-content:flex-end;font-size:.72rem;color:var(--ink-soft);margin-top:5px;font-variant-numeric:tabular-nums}
-#wall{columns:2 250px;column-gap:20px}
-.note{break-inside:avoid;position:relative;margin-bottom:22px;padding:22px 18px 15px;border-radius:4px;color:var(--ink);background:var(--paper);transform:rotate(var(--rot,0deg));box-shadow:0 10px 24px rgba(90,50,20,.18);transition:transform .35s}
-.note:hover{transform:rotate(0) translateY(-5px);z-index:3}
-.note.gold{background:#ffedbd}.note.rose{background:#ffdfe2}.note.mint{background:#ddf2e2}
-.note::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a94,var(--red) 60%);box-shadow:0 4px 7px rgba(0,0,0,.3)}
-.note.own{outline:2px dashed rgba(217,4,41,.5);outline-offset:3px}
-.note.pop{animation:notePop .55s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes notePop{from{opacity:0;transform:scale(.8) rotate(var(--rot))}to{opacity:1;transform:scale(1) rotate(var(--rot))}}
-.note .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.note .ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff;flex:none;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18)}
-.note .nm{font-weight:800;font-size:.9rem;line-height:1.2}
-.note .rel{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a06a2a}
-.note .txt{font-family:'Caveat',cursive;font-size:1.28rem;line-height:1.3}
-.note .foot{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:9px;border-top:1px dashed rgba(43,33,24,.2)}
-.note .time{font-size:.68rem;color:#9b8a70;font-weight:700}
-.like{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:none;font-size:.78rem;font-weight:800;color:#a08a68;padding:4px 8px;border-radius:999px;transition:.2s}
-.like svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:.2s}
-.like:hover{color:var(--red);background:rgba(217,4,41,.09)}
-.like.liked{color:var(--red)}
-.like.liked svg{fill:var(--red);stroke:var(--red);animation:heart .4s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes heart{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
-.note .del{background:none;border:none;color:#b0a48e;font-size:.85rem;padding:4px 7px;border-radius:8px;transition:.2s}
-.note .del:hover{color:var(--danger);background:rgba(217,4,41,.1)}
-
-/* ============ PENUTUP ============ */
-#penutup{padding:110px 0 0;text-align:center;overflow:hidden;color:var(--cream);
-  background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon2) 28%,var(--red-deep) 55%,var(--red) 80%,#ff6b35 100%)}
-#penutup .orb.f1{width:520px;height:520px;left:-140px;top:18%;background:radial-gradient(circle,rgba(255,209,102,.4),transparent 70%);mix-blend-mode:screen}
-#penutup .orb.f2{width:460px;height:460px;right:-120px;top:46%;background:radial-gradient(circle,rgba(239,35,60,.5),transparent 70%);mix-blend-mode:screen;animation-delay:-14s}
-.finale-inner{max-width:760px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
-#penutup h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.3)}
-#penutup h2 em{font-style:italic;font-weight:400;color:var(--gold2)}
-.finale-quote{font-family:'Caveat',cursive;font-size:clamp(1.4rem,2.6vw,1.8rem);color:rgba(255,246,223,.95);margin:20px auto 34px;max-width:540px;line-height:1.4}
-.big-flag{width:min(340px,70vw);margin:0 auto;filter:drop-shadow(0 18px 36px rgba(0,0,0,.4));animation:flagSway 5s ease-in-out infinite;transform-origin:left center}
-@keyframes flagSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}
-@media (prefers-reduced-motion:reduce){.big-flag{animation:none}}
-.finale-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:40px 0 20px}
-#megaBtn{font-size:1.05rem;padding:17px 36px}
-footer{margin-top:76px;background:rgba(43,10,16,.9);padding:30px 20px;font-size:.82rem;color:rgba(253,246,233,.7)}
-footer b{color:var(--gold2)}
-footer .hash{font-family:'Caveat',cursive;font-size:1.25rem;color:var(--gold2);display:block;margin-top:5px}
-
-/* ============ FAB & PANEL ============ */
-#fabBtn{position:fixed;right:22px;bottom:22px;z-index:85;display:flex;align-items:center;gap:9px;border:none;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:.88rem;padding:14px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(217,4,41,.5);animation:fabPulse 3s ease-out infinite}
-@keyframes fabPulse{0%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(217,4,41,.45)}70%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 16px rgba(217,4,41,0)}100%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(217,4,41,0)}}
-#fabBtn:hover{transform:translateY(-3px) scale(1.04)}
-#fabBtn svg{width:17px;height:17px}
-#scrim{position:fixed;inset:0;z-index:88;background:rgba(30,20,28,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.35s}
-#scrim.on{opacity:1;pointer-events:auto}
-#panel{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(430px,100%);background:var(--paper);border-left:3px double var(--red);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.35);color:var(--ink)}
-#panel.on{transform:translateX(0)}
-.panel-head{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1.5px solid rgba(141,8,1,.15)}
-.panel-head h3{font-family:'Fraunces',serif;font-size:1.3rem;flex:1}
-.panel-head p{font-size:.74rem;color:var(--ink-soft)}
-.panel-body{flex:1;overflow-y:auto;padding:22px 24px 30px}
-.p-sec{margin-bottom:26px}
-.p-sec>h4{font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:13px;display:flex;align-items:center;gap:8px}
-.p-sec>h4::after{content:"";flex:1;height:1px;background:rgba(217,4,41,.2)}
-#accentRow{display:flex;gap:12px}
-.swatch{width:38px;height:38px;border-radius:50%;border:3px solid transparent;transition:.25s}
-.swatch:hover{transform:scale(1.14)}
-.swatch.act{border-color:var(--ink);box-shadow:0 0 0 3px rgba(43,33,24,.15),0 0 16px currentColor}
-.upload-zone{display:block;border:2px dashed rgba(217,4,41,.45);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:.25s;background:rgba(217,4,41,.04)}
-.upload-zone:hover{border-color:var(--red);background:rgba(217,4,41,.08);transform:translateY(-2px)}
-.upload-zone .uz-ic{font-size:1.6rem}
-.upload-zone b{display:block;font-size:.88rem;margin-top:6px;color:var(--red)}
-.upload-zone span{font-size:.72rem;color:var(--ink-soft)}
-.p-note{font-size:.72rem;color:var(--ink-soft);margin-top:9px;line-height:1.5}
-.p-actions{display:flex;flex-direction:column;gap:10px}
-.btn.danger-ghost{background:transparent;border:1.5px solid rgba(217,4,41,.4);color:var(--red);font-size:.82rem;padding:11px}
-.btn.danger-ghost:hover{border-color:var(--red);background:rgba(217,4,41,.07)}
-
-/* ============ LIGHTBOX ============ */
-#lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(24,16,22,.9);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
-#lb.on{opacity:1;pointer-events:auto}
-.lb-fig{background:var(--paper);padding:14px 14px 16px;border-radius:6px;max-width:min(92vw,760px);max-height:88vh;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-#lb.on .lb-fig{transform:scale(1)}
-#lbImg{max-height:62vh;max-width:100%;object-fit:contain;border-radius:3px;background:#1c1418;align-self:center}
-.lb-cap-row{padding:12px 4px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-#lbCap{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--ink);flex:1;line-height:1.2}
-#lbMeta{font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#a08a68}
-#lbOpen{font-size:.74rem;font-weight:800;color:var(--red);text-decoration:none;border-bottom:1px dashed var(--red)}
-.lb-btn{position:fixed;z-index:101;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(253,246,233,.4);background:rgba(43,10,16,.7);color:var(--cream);display:grid;place-items:center;transition:.25s}
-.lb-btn:hover{border-color:var(--gold2);color:var(--gold2);background:rgba(242,183,5,.15);transform:scale(1.1)}
-.lb-btn svg{width:20px;height:20px}
-#lbClose{top:20px;right:20px}
-#lbPrev{left:18px;top:50%;transform:translateY(-50%)}
-#lbNext{right:18px;top:50%;transform:translateY(-50%)}
-#lbPrev:hover{transform:translateY(-50%) scale(1.1)}
-#lbNext:hover{transform:translateY(-50%) scale(1.1)}
-#lbCount{position:fixed;top:26px;left:24px;z-index:101;font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--gold2);background:rgba(43,10,16,.7);border:1px solid rgba(242,183,5,.4);padding:7px 15px;border-radius:999px;font-variant-numeric:tabular-nums}
-
-/* ============ TOAST ============ */
-#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column-reverse;gap:9px;align-items:center;pointer-events:none;width:min(92vw,460px)}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:11px;background:var(--paper);border:1.5px solid rgba(47,158,68,.5);color:var(--ink);font-size:.86rem;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:toastIn .4s cubic-bezier(.2,.9,.3,1.2);max-width:100%}
-.toast.out{animation:toastOut .3s forwards}
-@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
-@keyframes toastOut{to{opacity:0;transform:translateY(12px) scale(.94)}}
-.toast .t-ic{font-size:1.05rem}
-.toast.warn{border-color:rgba(242,183,5,.7)}.toast.info{border-color:rgba(29,111,165,.5)}
-.toast button{background:none;border:none;color:var(--red);font-weight:800;font-size:.82rem;text-decoration:underline;padding:2px 4px}
-#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
-
-/* ============ RESPONSIF ============ */
-@media (max-width:960px){
-  .tl-grid{grid-template-columns:1fr}
-  .tl-sticky{position:static;display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
-  #chapBig{font-size:3.2rem}
-  .tl-sticky .sub{display:none}
-  .msg-grid{grid-template-columns:1fr}
-  .msg-form-panel{position:static}
-  .fk-grid{grid-template-columns:1fr 1fr}
-  .sila-row{grid-template-columns:repeat(3,1fr)}
-  .fact-grid{grid-template-columns:1fr 1fr}
-  .ktp-row{grid-template-columns:1fr}
-  #checkList{grid-template-columns:1fr}
-}
-@media (max-width:860px){
-  #menuBtn{display:grid}
-  #navLinks{position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:rgba(253,246,233,.98);border-bottom:3px double var(--red);padding:14px 18px 18px;opacity:0;transform:translateY(-10px);pointer-events:none;transition:.3s;box-shadow:0 20px 40px rgba(90,20,20,.15)}
-  #navLinks.open{opacity:1;transform:none;pointer-events:auto}
-  #navLinks a.nl{padding:12px 14px;font-size:.95rem}
-  #navLinks a.nl.act::after{left:auto;right:14px;bottom:50%;transform:translateY(50%) rotate(-90deg)}
-  .nav-cta{margin-left:0;text-align:center;padding:12px}
-}
-@media (max-width:640px){
-  :root{--nav-h:60px}
-  .ms{grid-template-columns:1fr}
-  .ms .thumb{aspect-ratio:16/8}
-  #wall{columns:1}
-  #grid{columns:2 150px;column-gap:14px}
-  .ph-wrap{margin-bottom:18px}
-  .polaroid .cap{font-size:1.1rem}
-  #stamp{width:92px;height:92px;right:-2px;bottom:14px}
-  .fk-grid{grid-template-columns:1fr}
-  .flip-card{height:150px}
-  .sila-row{grid-template-columns:1fr 1fr}
-  .fact-grid{grid-template-columns:1fr}
-  #fabBtn{padding:0;width:54px;height:54px;justify-content:center;right:16px;bottom:16px}
-  #fabBtn .fab-lbl{display:none}
-  #fabBtn svg{width:21px;height:21px}
-  #lbPrev,#lbNext{top:auto;bottom:22px;transform:none}
-  #lbPrev{left:calc(50% - 62px)}#lbNext{right:calc(50% - 62px)}
-  #lbPrev:hover,#lbNext:hover{transform:scale(1.1)}
-  #lbImg{max-height:52vh}
-  .nav-cta{font-size:.76rem;padding:8px 12px}
-  .logo .logo-txt{display:none}
-  #checkStamp{width:84px;height:84px;top:-20px;right:10px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B4EA2">
+  <meta name="description" content="Output Kaderisasi NEXORIA, Departemen Statistika Bisnis Fakultas Vokasi ITS Angkatan 2025. Sembilan penugasan dan sepuluh pelatihan.">
+  <title>Output Kaderisasi NEXORIA 2025</title>
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/logo-himadata.png" as="image">
+  <link rel="preload" href="assets/logo-nexoria.png" as="image">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-theme="dark">
+  <a class="skip-link" href="#chrome">Lewati ke navigasi</a>
+  <header class="sr-only"><p>Output Kaderisasi NEXORIA 2025</p></header>
 
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div id="thread" aria-hidden="true"><div id="threadFill"></div></div>
+  <main class="deck" id="deck">
 
-<!-- NAV -->
-<nav id="nav">
-  <div id="progress"></div>
-  <a class="logo" href="#sampul">
-    <svg viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="11" fill="#e4032e"/><rect y="11" width="30" height="11" fill="#fff"/></svg>
-    <span class="logo-txt">Buku Kenangan • <b id="navName">Sahabat</b></span>
-  </a>
-  <div id="navLinks">
-    <a class="nl" href="#surat">Surat</a>
-    <a class="nl" href="#perjalanan">Perjalanan</a>
-    <a class="nl" href="#album">Album</a>
-    <a class="nl" href="#bekal">Bekal Warga</a>
-    <a class="nl" href="#ucapan">Ucapan</a>
-    <a class="nav-cta" href="#ucapan">✍️ Tulis Ucapan</a>
-  </div>
-  <button class="icon-btn" id="sndBtn" aria-label="Matikan atau nyalakan suara" aria-pressed="true" title="Suara">
-    <svg id="sndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-    <svg id="sndOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
-  </button>
-  <button class="icon-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-  </button>
-</nav>
-
-<!-- SAMPUL -->
-<section id="sampul" aria-label="Sampul buku kenangan">
-  <div class="orb s1"></div><div class="orb s2"></div>
-  <svg id="bunting" aria-hidden="true"></svg>
-  <div class="hero-inner">
-    <p class="overline" data-stage style="--d:.05s">Buku Kenangan • Edisi Spesial</p>
-    <div class="flag-box" data-stage style="--d:.18s">
-      <canvas id="flagCv" role="img" aria-label="Bendera Merah Putih berkibar"></canvas>
-      <div id="stamp" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <defs><path id="stc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
-          <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="2"/>
-          <text font-size="10" letter-spacing="2" fill="currentColor" font-weight="700" font-family="'Special Elite',monospace"><textPath href="#stc">WARGA NEGARA INDONESIA • RESMI •</textPath></text>
-          <text x="60" y="58" text-anchor="middle" font-size="21" font-weight="900" fill="currentColor" font-family="'Special Elite',monospace">SAH!</text>
-          <text x="60" y="74" text-anchor="middle" font-size="7.5" letter-spacing="1" fill="currentColor" font-family="'Special Elite',monospace">DESEMBER 2026</text>
-        </svg>
-      </div>
-    </div>
-    <h1 class="hero-title">
-      <span class="l1" data-stage style="--d:.34s">Selamat Datang, Warga Baru —</span>
-      <span class="l2" data-stage style="--d:.48s"><span data-name>Sahabat Kami</span>!</span>
-    </h1>
-    <p class="hero-sub" data-stage style="--d:.62s" data-tagline>Resmi menjadi Warga Negara Indonesia. Mulai hari ini, merah putih bukan lagi warna tamu — ia warna rumahmu.</p>
-    <div data-stage style="--d:.74s"><span class="hero-badge"><span class="dot"></span>WNI • WARGA +62 • SAH<span class="dot"></span></span></div>
-    <p class="hero-hint" data-stage style="--d:.86s">✨ ketuk di mana saja: kibarkan lebih kencang + confetti ✨</p>
-  </div>
-  <button class="cue" id="cueBtn" data-stage style="--d:1s"><span class="mouse"></span>Buka halaman pertama</button>
-</section>
-
-<svg class="tear t-red" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#fdf6e9" d="M0,64 L0,36 C60,24 90,48 160,40 C230,32 260,12 340,24 C420,36 470,54 560,44 C650,34 690,14 780,22 C870,30 920,50 1010,42 C1100,34 1140,16 1230,26 C1320,36 1380,28 1440,38 L1440,64 Z"/></svg>
-
-<!-- SURAT -->
-<section id="surat">
-  <div class="orb"></div>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="hal">Halaman 01 — Surat Selamat</p>
-      <h2>Sepucuk Surat,<br>dari Keluarga Barumu</h2>
-    </div>
-    <div class="letter rv" style="--d:.1s">
-      <span class="tape"></span><span class="stitches"></span>
-      <p class="to">Untuk <span data-name>Sahabat Kami</span>,</p>
-      <p class="rv" style="--d:.15s">Dulu kamu datang membawa koper dan rasa penasaran. Hari ini kamu membawa sesuatu yang jauh lebih besar: tempat untuk pulang.</p>
-      <p class="rv" style="--d:.25s">Kami menyaksikan semuanya — pagi-pagi mengurus berkas, sore-sore berlatih bahasa, malam-malam menghitung hari. Lalu hari itu tiba: namamu dipanggil, sumpahmu diucapkan, dan merah putih resmi jadi warnamu.</p>
-      <p class="rv" style="--d:.35s">Selamat menjadi Warga Negara Indonesia. Mulai sekarang, kalau ada yang bertanya “orang mana?”, jawab saja sambil tersenyum: <b>“orang sini.”</b></p>
-      <div class="sign rv" style="--d:.45s">
-        <span class="from">Dengan bangga,<br>— Keluarga barumu di +62</span>
-        <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#8d0801"/><circle cx="40" cy="40" r="30" fill="#d90429"/><circle cx="40" cy="40" r="26" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M40 24 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4-4.9 -9.4 4.9 1.8-10.4 -7.6-7.4 10.5-1.5 Z" fill="#ffd166"/></svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PERJALANAN -->
-<section id="perjalanan">
-  <div class="orb"></div>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="hal">Halaman 02 — Perjalanan</p>
-      <h2>Dari Pendatang<br>Menjadi Saudara</h2>
-      <p>Lima babak yang mengubah “mereka” menjadi “kita”. Setiap cap di bawah ini adalah hari yang benar-benar kamu lewati.</p>
-    </div>
-    <div class="tl-grid">
-      <div class="tl-sticky rv">
-        <div id="chapBig">01</div>
-        <div id="chapLbl">Babak 1 dari 5</div>
-        <p class="sub">“Benang merah itu akhirnya sampai ke kamu.”</p>
-      </div>
-      <div class="tl-col" id="tl">
-        <div class="tl-rail"><div id="tlFill"></div></div>
-
-        <article class="ms rv" data-chap="01">
-          <div class="thumb"><img loading="lazy" decoding="async" data-cap="Tiba" src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=500&q=75" alt="Kota baru saat pertama tiba" onerror="__phFail(this)"></div>
-          <div><span class="pstamp">CAP: TIBA</span><h3>Tiba</h3>
-          <p>Koper, cuaca tropis, dan kata pertama yang dihafal: “terima kasih”. Belum tahu apa-apa, tapi hati sudah duluan betah.</p>
-          <div class="tags"><span>Hari pertama</span><span>+62</span></div></div>
-        </article>
-
-        <article class="ms rv" data-chap="02">
-          <div class="thumb"><img loading="lazy" decoding="async" data-cap="Berkas" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=75" alt="Mengurus berkas dan dokumen" onerror="__phFail(this)"></div>
-          <div><span class="pstamp">CAP: BERKAS ✓</span><h3>Era Berkas</h3>
-          <p>Fotokopi, materai, dan antrean yang sabar. Syarat tinggal <b>5 tahun berturut-turut</b> (atau 10 tahun tidak berturut-turut) dipenuhi hari demi hari — Pasal 19, UU No. 12/2006.</p>
-          <div class="tags"><span>Naturalisasi</span><span>Sabar level dewa</span></div></div>
-        </article>
-
-        <article class="ms rv" data-chap="03">
-          <div class="thumb"><img loading="lazy" decoding="async" data-cap="Bahasa" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=75" alt="Berlatih bahasa Indonesia di kedai" onerror="__phFail(this)"></div>
-          <div><span class="pstamp">CAP: BISA 🗣</span><h3>Lidah +62</h3>
-          <p>Berlatih “r” yang fasih, belajar ungkapan “bisa diatur”, dan mulai paham bahwa “sebentar ya” itu satuan waktu yang relatif.</p>
-          <div class="tags"><span>Bahasa Indonesia</span><span>Warung sebagai kelas</span></div></div>
-        </article>
-
-        <article class="ms rv" data-chap="04">
-          <div class="thumb"><img loading="lazy" decoding="async" data-cap="Sumpah" id="sumThumb" src="" alt="Ilustrasi bendera merah putih"></div>
-          <div><span class="pstamp">CAP: SUMPAH</span><h3>Hari Sumpah</h3>
-          <p>Berdiri tegak, merah putih di dada, mengucapkan sumpah setia di hadapan pejabat yang berwenang. Suara bergetar, hati mantap.</p>
-          <div class="tags"><span>NKRI</span><span>Pancasila</span><span>UUD 1945</span></div></div>
-        </article>
-
-        <article class="ms rv" data-chap="05">
-          <div class="thumb"><img loading="lazy" decoding="async" data-cap="KTP" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=75" alt="Bersama keluarga dan teman baru" onerror="__phFail(this)"></div>
-          <div><span class="pstamp">CAP: SAH!</span><h3>Kartu Kecil, Makna Raksasa</h3>
-          <p>NIK terbit, nama tercetak, status: <b>WNI</b>. Sejak detik itu, “pulang ke Indonesia” adalah kalimat yang sah sepenuhnya.</p>
-          <div class="tags"><span>e-KTP</span><span>Resmi 🎉</span></div></div>
-        </article>
-
-        <div class="sumcard rv">
-          <p class="lbl">Intisari Sumpah Setia Kenegaraan</p>
-          <blockquote>“Setia kepada Negara Kesatuan Republik Indonesia, Pancasila, dan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 — diucapkan dengan sungguh-sungguh.”</blockquote>
-          <p class="src">Intisari, bukan kutipanverbatim • UU No. 12 Tahun 2006 tentang Kewarganegaraan RI</p>
+    <!-- 01 SAMPUL: UCAPAN SELAMAT -->
+    <section class="slide slide--cover slide--cobalt is-active" id="s1" data-title="Selamat" data-kind="Pembuka" data-theme="dark" aria-labelledby="s1-title">
+      <div class="cover">
+        <div class="cover__copy">
+          <p class="cover__eyebrow" data-anim style="--d:80ms">
+            <span>Selamat</span>
+            <span class="cover__issue">Angkatan 2025</span>
+          </p>
+          <h1 class="cover__title" id="s1-title" data-anim style="--d:160ms">Selamat, <br>NEXORIA.</h1>
+          <p class="cover__lede" data-anim style="--d:320ms">Sembilan penugasan dan sepuluh pelatihan sudah kalian lewati. Yang tersisa bukan hanya catatan kegiatan, tetapi cara baru mengenal diri, angkatan, dan HIMADATA-ITS.</p>
+          <dl class="cover__meta" data-anim style="--d:440ms">
+            <div><dt>Departemen</dt><dd>Statistika Bisnis</dd></div>
+            <div><dt>Fakultas</dt><dd>Vokasi ITS</dd></div>
+            <div><dt>Angkatan</dt><dd>2025</dd></div>
+          </dl>
         </div>
 
-        <details class="arsip rv">
-          <summary>📁 Arsip: Syarat Naturalisasi Biasa (Pasal 19, UU No. 12/2006)</summary>
-          <div class="body">
-            <ol>
-              <li>Berusia 18 tahun atau sudah kawin;</li>
-              <li>Tinggal di wilayah RI minimal 5 tahun berturut-turut atau 10 tahun tidak berturut-turut;</li>
-              <li>Sehat jasmani dan rohani;</li>
-              <li>Dapat berbahasa Indonesia serta mengakui dasar negara Pancasila dan UUD 1945;</li>
-              <li>Tidak pernah dipidana penjara 1 tahun atau lebih;</li>
-              <li>Mempunyai pekerjaan dan/atau berpenghasilan tetap;</li>
-              <li>Membayar uang pewarganegaraan ke Kas Negara.</li>
-            </ol>
-            <p class="note">📌 Indonesia menganut <b>kewarganegaraan tunggal</b> bagi orang dewasa — kewarganegaraan ganda hanya diberikan secara terbatas kepada anak-anak sesuai undang-undang.</p>
+        <div class="cover__panel">
+          <div class="cover__panel-head">
+            <span>Identitas</span>
+            <span>DSB FV ITS</span>
           </div>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
 
-<svg class="tear t-cream" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#f3e8cf" d="M0,64 L0,32 C70,44 110,18 190,28 C270,38 310,56 400,46 C490,36 530,14 620,24 C710,34 760,54 850,44 C940,34 980,16 1070,26 C1160,36 1210,52 1300,42 C1370,34 1410,42 1440,36 L1440,64 Z"/></svg>
+          <div class="cover__stage" aria-hidden="true">
+            <div class="cover__mark cover__mark--himadata">
+              <img src="assets/logo-himadata.png" alt="" width="222" height="274" fetchpriority="high">
+            </div>
+            <div class="cover__mark cover__mark--nexoria">
+              <img src="assets/logo-nexoria.png" alt="" width="2035" height="1267" fetchpriority="high">
+            </div>
+          </div>
 
-<!-- ALBUM -->
-<section id="album">
-  <div class="wrap">
-    <div class="album-top">
-      <div class="sec-head rv" style="margin-bottom:0">
-        <p class="hal">Halaman 03 — Album</p>
-        <h2>Kenangan yang<br>Makin Banyak Saat Di-scroll</h2>
-        <p>Tempat, rasa, dan orang-orang yang membuatmu memilih rumah ini. Ketuk foto mana pun untuk melihat lebih dekat.</p>
-      </div>
-      <div class="rv" style="--d:.15s">
-        <div id="filterBar" role="group" aria-label="Saring foto">
-          <button class="chip act" data-f="all">Semua</button>
-          <button class="chip" data-f="nusantara">Nusantara</button>
-          <button class="chip" data-f="kuliner">Kuliner</button>
-          <button class="chip" data-f="kebersamaan">Kebersamaan</button>
-          <button class="chip" data-f="momen">Momen</button>
+          <div class="cover__panel-foot">
+            <div class="cover__wordmark">
+              <span class="cover__wordmark-name">NEXORIA</span>
+              <span class="cover__wordmark-sub">Angkatan 2025</span>
+            </div>
+            <div class="cover__bridge" aria-hidden="true">
+              <span>HIMADATA-ITS</span>
+              <i></i>
+              <span>NEXORIA</span>
+            </div>
+          </div>
         </div>
-        <div id="fotoCount" style="margin-top:10px;text-align:right">18 kenangan</div>
       </div>
-    </div>
-    <div id="grid"></div>
-    <div class="strip rv" aria-label="Pita klise kenangan">
-      <div id="stripTrack"></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<svg class="tear t-kraft" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#123524" d="M0,64 L0,38 C60,26 90,50 160,42 C230,34 260,14 340,26 C420,38 470,56 560,46 C650,36 690,16 780,24 C870,32 920,52 1010,44 C1100,36 1140,18 1230,28 C1320,38 1380,30 1440,40 L1440,64 Z"/></svg>
+    <!-- 02 RINGKASAN -->
+    <section class="slide slide--paper" id="s2" data-title="Ringkasan" data-kind="Ikhtisar" data-theme="light" aria-labelledby="s2-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">02</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Output Kaderisasi</span><span class="kicker__aside">Ringkasan</span>
+        </p>
 
-<!-- BEKAL WARGA -->
-<section id="bekal">
-  <div class="orb b1"></div><div class="orb b2"></div>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="hal">Halaman 04 — Bekal Warga Baru</p>
-      <h2>Selamat Datang di +62.<br>Ini Perlengkapanmu.</h2>
-      <p>Halaman hijau ini seperti paspor baru: berisi bekal resmi, hak, kewajiban, dan sedikit uji iseng biar makin mantap.</p>
-    </div>
-
-    <div class="ktp-row">
-      <div class="ktp-scene rv">
-        <button id="ktpCard" aria-pressed="false" aria-label="KTP suvenir — ketuk untuk membalik">
-          <span class="ktp-face ktp-front">
-            <span class="h1">PROVINSI KEBANGGAAN KAMI</span>
-            <span class="h2">REPUBLIK INDONESIA • KARTU TANDA PENDUDUK</span>
-            <span class="nik" id="ktpNik">3175 0000 0000 0000</span>
-            <span class="rows">
-              <span class="info">
-                <span class="nm" id="ktpName">SAHABAT KAMI</span>
-                <b>Tempat/Tgl Lahir</b>Bumi, suatu hari yang baik
-                <b>Gol. Darah</b>O (Optimis)
-                <b>Alamat</b>Jl. Kebersamaan No. 62, RT 17/RW 08
-                <b>Pekerjaan</b>Membanggakan Kami
-              </span>
-              <span class="foto" id="ktpFoto">S</span>
-            </span>
-            <span class="wni"><span>KEWARGANEGARAAN: WNI</span><span>BERLAKU: SEUMUR HIDUP</span></span>
-          </span>
-          <span class="ktp-face ktp-back">
-            <span><p>“Yang resmi sudah kamu pegang.<br>Yang ini cuma suvenir —<br>tapi bangganya asli. 😉”</p>
-            <small>Kartu suvenir buku kenangan • bukan dokumen resmi</small></span>
-          </span>
-        </button>
-      </div>
-      <div class="ktp-note rv" style="--d:.15s">
-        <p class="hand">KTP pertamamu — versi buku kenangan. Ketuk kartunya untuk membalik. ✨</p>
-        <p>NIK asli berlaku seumur hidup dan menjadi kunci hampir semua layanan: bank, BPJS, pajak, sampai tiket kereta. Nama di kartu ini ikut berubah saat kamu mengganti nama lewat tombol <b>Sesuaikan</b>.</p>
-      </div>
-    </div>
-
-    <h3 class="sub-h rv">✅ Starter Pack Warga +62</h3>
-    <div class="check-panel rv">
-      <div id="checkStamp" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="2"/><text x="60" y="52" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="'Special Elite',monospace">WARGA</text><text x="60" y="72" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="'Special Elite',monospace">SIAGA!</text><text x="60" y="90" text-anchor="middle" font-size="8" fill="currentColor" font-family="'Special Elite',monospace">8/8 LENGKAP</text></svg>
-      </div>
-      <div class="check-head">
-        <span class="lbl">PROGRES</span>
-        <div class="check-bar"><div id="checkBar"></div></div>
-        <span id="checkLbl">0/8</span>
-      </div>
-      <div id="checkList"></div>
-    </div>
-
-    <h3 class="sub-h rv">⚖️ Hak & Kewajiban — UUD NRI 1945</h3>
-    <div class="fk-grid">
-      <button class="flip-card hak rv" style="--d:0s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 27(2)</span><b>Hak atas pekerjaan & penghidupan yang layak</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Hak Warga</span>Setiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.</span>
-      </span></button>
-      <button class="flip-card hak rv" style="--d:.07s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 28E(3)</span><b>Kebebasan berserikat, berkumpul & berpendapat</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Hak Warga</span>Boleh ikut organisasi, menyuarakan pendapat, dan berkumpul dengan damai — dijamin konstitusi.</span>
-      </span></button>
-      <button class="flip-card hak rv" style="--d:.14s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 31(1)</span><b>Hak mendapat pendidikan</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Hak Warga</span>Setiap warga negara berhak mendapat pendidikan — dari sekolah dasar sampai kuliah.</span>
-      </span></button>
-      <button class="flip-card hak rv" style="--d:.21s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 29(2)</span><b>Beribadah sesuai agama & kepercayaan</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Hak Warga</span>Negara menjamin kemerdekaan tiap penduduk untuk memeluk agamanya dan beribadah menurutnya.</span>
-      </span></button>
-      <button class="flip-card kwj rv" style="--d:0s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 27(1)</span><b>Menjunjung hukum & pemerintahan</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Kewajiban</span>Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan, wajib menjunjungnya tanpa kecuali.</span>
-      </span></button>
-      <button class="flip-card kwj rv" style="--d:.07s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 27(3)</span><b>Ikut serta dalam upaya bela negara</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Kewajiban</span>Bela negara bukan cuma angkat senjata — berprestasi, menjaga persatuan, dan membangun bangsa juga bela negara.</span>
-      </span></button>
-      <button class="flip-card kwj rv" style="--d:.14s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 28J(1)</span><b>Menghormati HAM orang lain</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Kewajiban</span>Setiap orang wajib menghormati hak asasi orang lain dalam tertib kehidupan bermasyarakat, berbangsa, dan bernegara.</span>
-      </span></button>
-      <button class="flip-card kwj rv" style="--d:.21s" aria-pressed="false"><span class="flip-inner">
-        <span class="ff front"><span class="pasal">Ps. 23A</span><b>Taat pajak & pungutan negara</b><span class="tap">Ketuk untuk balik ↺</span></span>
-        <span class="ff back"><span class="tag">Kewajiban</span>Pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara diatur undang-undang — dari kita, untuk kita.</span>
-      </span></button>
-    </div>
-
-    <h3 class="sub-h rv">🧭 Pancasila — Lima Sila, Satu Kompas</h3>
-    <div class="sila-row">
-      <div class="sila rv" style="--d:0s"><div class="sym">⭐</div><div class="no">1</div><p>Ketuhanan Yang Maha Esa</p></div>
-      <div class="sila rv" style="--d:.06s"><div class="sym">⛓️</div><div class="no">2</div><p>Kemanusiaan yang adil dan beradab</p></div>
-      <div class="sila rv" style="--d:.12s"><div class="sym">🌳</div><div class="no">3</div><p>Persatuan Indonesia</p></div>
-      <div class="sila rv" style="--d:.18s"><div class="sym">🐃</div><div class="no">4</div><p>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</p></div>
-      <div class="sila rv" style="--d:.24s"><div class="sym">🌾</div><div class="no">5</div><p>Keadilan sosial bagi seluruh rakyat Indonesia</p></div>
-    </div>
-
-    <h3 class="sub-h rv">💡 Tahukah Kamu?</h3>
-    <div class="fact-grid">
-      <div class="fact rv" style="--d:0s"><div class="big">17 • 8 • 1945</div><p>Bulu Garuda sengaja berjumlah begitu: <b>17</b> helai tiap sayap, <b>8</b> helai ekor, <b>19</b> helai pangkal ekor, <b>45</b> helai leher — tanggal proklamasi.</p></div>
-      <div class="fact rv" style="--d:.07s"><div class="big">±17.504 pulau</div><p>Dari Sabang sampai Merauke, kini tersebar di <b>38 provinsi</b>. Semuanya satu keluarga besar — termasuk kamu sekarang.</p></div>
-      <div class="fact rv" style="--d:.14s"><div class="big">718 bahasa daerah</div><p>Ratusan bahasa ibu, tapi satu bahasa persatuan: <b>Bahasa Indonesia</b>, diikrarkan dalam Sumpah Pemuda 28 Oktober 1928.</p></div>
-      <div class="fact rv" style="--d:.21s"><div class="big">Bhinneka Tunggal Ika</div><p>“Berbeda-beda tetapi tetap satu.” Berasal dari Kakawin <i>Sutasoma</i> karya <b>Mpu Tantular</b> — dan kini jadi kalimat sambutan untukmu.</p></div>
-      <div class="fact rv" style="--d:.28s"><div class="big">Rasio 2 : 3</div><p>Sang Saka Merah Putih: <b>merah berarti berani, putih berarti suci</b>. Ukuran dan penggunaannya diatur dalam UU No. 24 Tahun 2009.</p></div>
-      <div class="fact rv" style="--d:.35s"><div class="big">Darurat: 112</div><p>Satu nomor untuk polisi, ambulans, dan pemadam kebakaran di banyak kota. Simpan — semoga jarang dipakai.</p></div>
-    </div>
-
-    <h3 class="sub-h rv">🎯 Uji Iseng: Kuis Kilat Warga +62</h3>
-    <div id="quizBox" class="rv" aria-live="polite"></div>
-
-    <p class="src-line">Rujukan: UU No. 12/2006 (Kewarganegaraan) • UUD NRI 1945 • UU No. 24/2009 (Bendera, Bahasa, Lambang Negara) • Kakawin Sutasoma</p>
-  </div>
-</section>
-
-<svg class="tear t-green" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#fdf6e9" d="M0,64 L0,34 C70,46 110,20 190,30 C270,40 310,58 400,48 C490,38 530,16 620,26 C710,36 760,56 850,46 C940,36 980,18 1070,28 C1160,38 1210,54 1300,44 C1370,36 1410,44 1440,38 L1440,64 Z"/></svg>
-
-<!-- UCAPAN -->
-<section id="ucapan">
-  <div class="orb"></div>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="hal">Halaman 05 — Ucapan</p>
-      <h2>Dinding Selamat Datang</h2>
-      <p>Dari tetangga, sahabat, sampai pak RT. Titipkan sepatah dua patah kata — langsung tampil di dinding ini.</p>
-    </div>
-    <div class="msg-grid">
-      <div class="msg-form-panel rv">
-        <h3>Tulis ucapanmu ✍️</h3>
-        <p class="sub">Singkat, lucu, atau bikin terharu — semuanya boleh.</p>
-        <form id="msgForm" novalidate>
-          <div class="field" id="fldName">
-            <label for="fName">Namamu</label>
-            <input id="fName" type="text" maxlength="40" placeholder="cth: Pak RT, Bu Warung, sahabat lama…" autocomplete="name">
-            <p class="err">Isi namamu dulu ya (min. 2 huruf).</p>
+        <div class="summary">
+          <div class="summary__copy">
+            <h2 class="headline" id="s2-title" data-anim style="--d:70ms">
+              <span class="num">09</span> penugasan mengikat.<br>
+              <span class="num">10</span> pelatihan menyiapkan.
+            </h2>
+            <p class="lede" data-anim style="--d:150ms">Penugasan membangun kedekatan dengan angkatan dan HIMADATA-ITS. Pelatihan membentuk cara berpikir, keterampilan, dan kesiapan menjalankan peran.</p>
+            <p class="note" data-anim style="--d:220ms">Nama kegiatan, urutan, dan angka mengikuti laporan Output Kaderisasi NEXORIA 2025.</p>
           </div>
-          <div class="field" id="fldText">
-            <label for="fText">Pesan</label>
-            <textarea id="fText" rows="4" maxlength="280" placeholder="Selamat datang, warga baru! Akhirnya…"></textarea>
-            <div class="char-row"><span id="charCount">0</span>/280</div>
-            <p class="err">Pesannya jangan kosong (min. 4 huruf).</p>
-          </div>
-          <button type="submit" class="btn primary block" id="msgSubmit">Kirim Ucapan ✨</button>
-        </form>
+
+          <aside class="summary__side" data-anim style="--d:280ms">
+            <p class="side-label">Dua benang merah</p>
+            <div class="thread-line">
+              <span class="thread-line__no">01</span>
+              <div><strong>Sense of Belonging</strong><small>9 penugasan</small></div>
+            </div>
+            <div class="thread-line">
+              <span class="thread-line__no">02</span>
+              <div><strong>Profesional</strong><small>10 pelatihan</small></div>
+            </div>
+            <p class="side-quote">Dua jalur ini bertemu di satu tujuan: angkatan yang merasa memiliki dan mampu menjalankan peran.</p>
+          </aside>
+        </div>
       </div>
-      <div id="wall" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<svg class="tear t-cream" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#590d22" d="M0,64 L0,36 C60,24 90,48 160,40 C230,32 260,12 340,24 C420,36 470,54 560,44 C650,34 690,14 780,22 C870,30 920,50 1010,42 C1100,34 1140,16 1230,26 C1320,36 1380,28 1440,38 L1440,64 Z"/></svg>
+    <!-- 03 PETA DUA JALUR -->
+    <section class="slide slide--paper" id="s3" data-title="Peta dua jalur" data-kind="Ikhtisar" data-theme="light" aria-labelledby="s3-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">03</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Peta dua jalur</span><span class="kicker__aside">19 kegiatan</span>
+        </p>
+        <h2 class="headline headline--one" id="s3-title" data-anim style="--d:60ms">Dua rute, satu angkatan.</h2>
+        <p class="lede lede--wide" data-anim style="--d:130ms">Sembilan penugasan dan sepuluh pelatihan berjalan berurutan. Fase di bawah adalah cara membaca isi laporan, bukan jadwal resmi.</p>
 
-<!-- PENUTUP -->
-<section id="penutup">
-  <div class="orb f1"></div><div class="orb f2"></div>
-  <div class="finale-inner">
-    <p class="overline rv" style="color:var(--gold2)">Halaman terakhir — bukan akhir cerita</p>
-    <h2 class="rv" style="--d:.1s">Bhinneka Tunggal Ika.<br><em>Kini kamu bagian dari kami,</em><br><span data-name>Sahabat Kami</span>.</h2>
-    <p class="finale-quote rv" style="--d:.2s">“Berbeda-beda tetapi tetap satu. Dan mulai hari ini, ‘satu’ itu termasuk kamu.”</p>
-    <div class="rv" style="--d:.3s">
-      <svg class="big-flag" viewBox="0 0 340 240" role="img" aria-label="Bendera Merah Putih">
-        <defs><linearGradient id="poleG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs>
-        <rect x="10" y="8" width="7" height="224" rx="3" fill="url(#poleG)"/><circle cx="13.5" cy="8" r="7" fill="#ffd166" stroke="#8a5a12"/>
-        <path d="M17 18 C 90 4 150 34 220 20 C 270 10 305 22 330 16 L330 84 C 305 90 270 78 220 88 C 150 102 90 72 17 86 Z" fill="#e4032e"/>
-        <path d="M17 86 C 90 72 150 102 220 88 C 270 78 305 90 330 84 L330 152 C 305 158 270 146 220 156 C 150 170 90 140 17 154 Z" fill="#ffffff"/>
-        <path d="M17 18 C 90 4 150 34 220 20 C 270 10 305 22 330 16 L330 152 C 305 158 270 146 220 156 C 150 170 90 140 17 154 Z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
-      </svg>
-    </div>
-    <div class="finale-btns rv" style="--d:.4s">
-      <button class="btn gold" id="megaBtn">🎉 Kibarkan & Rayakan!</button>
-      <button class="btn ghost" id="shareBtn2">🔗 Bagikan Buku Ini</button>
-    </div>
-  </div>
-  <footer>
-    Buku Kenangan • disusun dengan ❤️ oleh keluarga barumu di +62 • Desember 2026
-    <span class="hash" id="hashTag">#SahabatWargaBaru</span>
+        <div class="lane-board" data-anim style="--d:210ms">
+          <div class="lane">
+            <div class="lane__label"><strong>Penugasan</strong><span>09 kegiatan</span></div>
+            <div class="lane__track lane__track--penugasan">
+              <div class="lane-phase" style="--units:2">
+                <span class="lane-phase__no">Fase 01</span>
+                <span class="lane-phase__name">Mengenal</span>
+                <div class="lane-phase__dots"><span>01</span><span>02</span></div>
+              </div>
+              <div class="lane-phase" style="--units:2">
+                <span class="lane-phase__no">Fase 02</span>
+                <span class="lane-phase__name">Mengikat</span>
+                <div class="lane-phase__dots"><span>03</span><span>04</span></div>
+              </div>
+              <div class="lane-phase" style="--units:2">
+                <span class="lane-phase__no">Fase 03</span>
+                <span class="lane-phase__name">Mengabdi</span>
+                <div class="lane-phase__dots"><span>05</span><span>06</span></div>
+              </div>
+              <div class="lane-phase" style="--units:3">
+                <span class="lane-phase__no">Fase 04</span>
+                <span class="lane-phase__name">Menyatakan</span>
+                <div class="lane-phase__dots"><span>07</span><span>08</span><span>09</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lane">
+            <div class="lane__label"><strong>Pelatihan</strong><span>10 kegiatan</span></div>
+            <div class="lane__track lane__track--pelatihan">
+              <div class="lane-phase" style="--units:2">
+                <span class="lane-phase__no">Fase 01</span>
+                <span class="lane-phase__name">Wawasan</span>
+                <div class="lane-phase__dots"><span>01</span><span>02</span></div>
+              </div>
+              <div class="lane-phase" style="--units:3">
+                <span class="lane-phase__no">Fase 02</span>
+                <span class="lane-phase__name">Nalar</span>
+                <div class="lane-phase__dots"><span>03</span><span>04</span><span>05</span></div>
+              </div>
+              <div class="lane-phase" style="--units:3">
+                <span class="lane-phase__no">Fase 03</span>
+                <span class="lane-phase__name">Peran</span>
+                <div class="lane-phase__dots"><span>06</span><span>07</span><span>08</span></div>
+              </div>
+              <div class="lane-phase" style="--units:2">
+                <span class="lane-phase__no">Fase 04</span>
+                <span class="lane-phase__name">Tanggung Jawab</span>
+                <div class="lane-phase__dots"><span>09</span><span>10</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="lane-note" data-anim style="--d:300ms">Baca dari kiri ke kanan. Setiap angka adalah satu kegiatan. Tiap fase punya satu peran dalam perjalanan angkatan.</p>
+      </div>
+    </section>
+
+    <!-- 04 ROADMAP PENUGASAN -->
+    <section class="slide slide--paper" id="s4" data-title="Roadmap penugasan" data-kind="Rute" data-theme="light" aria-labelledby="s4-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">04</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Rute 01 / Penugasan</span><span class="kicker__aside">09 kegiatan</span>
+        </p>
+        <div class="title-row">
+          <h2 class="headline headline--one" id="s4-title" data-anim style="--d:60ms">Dari mengenal sampai menyatakan.</h2>
+          <p class="title-row__note" data-anim style="--d:120ms">Empat fase baca, sembilan penugasan. Nilai besar mengikuti tabel benang merah laporan.</p>
+        </div>
+
+        <div class="route-board" data-anim style="--d:200ms">
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--cobalt">
+              <span>Fase 01</span><strong>Mengenal</strong><em>02</em>
+            </div>
+            <div class="route-row__stops" style="--stops:2">
+              <article class="stop">
+                <span class="stop__no">01</span>
+                <div class="stop__body"><h3>Video BSO</h3><p>Video branding departemen.</p></div>
+                <span class="tag">Pengenalan</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">02</span>
+                <div class="stop__body"><h3>Buku Angkatan</h3><p>Biodata dan dokumentasi peserta.</p></div>
+                <span class="tag">Komunikatif</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--cobalt">
+              <span>Fase 02</span><strong>Mengikat</strong><em>02</em>
+            </div>
+            <div class="route-row__stops" style="--stops:2">
+              <article class="stop">
+                <span class="stop__no">03</span>
+                <div class="stop__body"><h3>Internalisasi</h3><p>3 bonding kelompok, 1 komunal.</p></div>
+                <span class="tag">Kedekatan</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">04</span>
+                <div class="stop__body"><h3>Identitas Angkatan</h3><p>Nama, visi, misi, dan elemen identitas.</p></div>
+                <span class="tag">Sense of Belonging</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--cobalt">
+              <span>Fase 03</span><strong>Mengabdi</strong><em>02</em>
+            </div>
+            <div class="route-row__stops" style="--stops:2">
+              <article class="stop">
+                <span class="stop__no">05</span>
+                <div class="stop__body"><h3>Tri Dharma</h3><p>KLIK di dua panti asuhan.</p></div>
+                <span class="tag">Kontributif</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">06</span>
+                <div class="stop__body"><h3>Buku Warga</h3><p>Wawasan dari Mas dan Mbak warga.</p></div>
+                <span class="tag">Insight</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--cobalt">
+              <span>Fase 04</span><strong>Menyatakan</strong><em>03</em>
+            </div>
+            <div class="route-row__stops" style="--stops:3">
+              <article class="stop">
+                <span class="stop__no">07</span>
+                <div class="stop__body"><h3>Bendera HIMADATA-ITS</h3><p>Kain 7 x 9 meter.</p></div>
+                <span class="tag">Dedikasi</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">08</span>
+                <div class="stop__body"><h3>Ikrar Angkatan</h3><p>Komitmen NEXORIA untuk himpunan.</p></div>
+                <span class="tag">Komitmen</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">09</span>
+                <div class="stop__body"><h3>Bendera Angkatan</h3><p>Identitas NEXORIA dalam bendera.</p></div>
+                <span class="tag">Representatif</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <p class="route-note" data-anim style="--d:300ms">Urutan mengikuti laporan. Nama kegiatan disingkat agar muat satu layar.</p>
+      </div>
+    </section>
+
+    <!-- 05 PENUGASAN 01 -->
+    <section class="slide slide--paper" id="s5" data-title="Penugasan 01" data-kind="Lembar" data-theme="light" aria-labelledby="s5-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">05</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Penugasan 01 / Lembar</span><span class="kicker__aside">01, 02, 03</span>
+        </p>
+        <h2 class="headline headline--one" id="s5-title" data-anim style="--d:60ms">Mulai dari video, buku, dan bonding.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Tiga penugasan pertama membangun pengenalan, lalu mengubahnya menjadi kedekatan.</p>
+
+        <div class="ledger" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">01</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Video BSO</h3><span class="tag">Pengenalan</span></div>
+              <p class="ledger__desc">Kelompok kaderisasi membuat video branding untuk memperkenalkan DSB FV ITS dan dua prodinya.</p>
+              <p class="ledger__process"><span>Proses</span> Ide <i>→</i> Produksi <i>→</i> Editing <i>→</i> Publikasi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Video branding departemen</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">02</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Buku Angkatan</h3><span class="tag">Komunikatif</span></div>
+              <p class="ledger__desc">Buku angkatan memuat biodata dan dokumentasi tiap peserta, disusun lewat asistensi desain.</p>
+              <p class="ledger__process"><span>Proses</span> PJ <i>→</i> Desain <i>→</i> Foto dan video <i>→</i> Revisi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Buku angkatan dan video peserta</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">03</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Internalisasi</h3><span class="tag">Kedekatan</span></div>
+              <p class="ledger__desc">Tindak lanjut Buku Angkatan berupa bonding untuk mempererat kedekatan antar peserta.</p>
+              <p class="ledger__process"><span>Proses</span> Ide <i>→</i> Asistensi <i>→</i> Fiksasi <i>→</i> Pelaksanaan</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>3 bonding kelompok, 1 bonding komunal, dan LPJ</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 PENUGASAN 02 -->
+    <section class="slide slide--paper" id="s6" data-title="Penugasan 02" data-kind="Lembar" data-theme="light" aria-labelledby="s6-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">06</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Penugasan 02 / Lembar</span><span class="kicker__aside">04, 05, 06</span>
+        </p>
+        <h2 class="headline headline--one" id="s6-title" data-anim style="--d:60ms">Identitas, pengabdian, dan wawasan.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Angkatan merumuskan siapa dirinya, turun ke masyarakat, lalu belajar dari warga himpunan.</p>
+
+        <div class="ledger" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">04</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Identitas Angkatan</h3><span class="tag">Sense of Belonging</span></div>
+              <p class="ledger__desc">Merumuskan nama, visi, misi, dan elemen identitas lewat 5 Kumang, 5 asistensi, dan 3 forum.</p>
+              <p class="ledger__process"><span>Proses</span> Jaras <i>→</i> Kumang <i>→</i> Draft <i>→</i> Forum <i>→</i> Fiksasi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Identitas NEXORIA</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">05</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Tri Dharma</h3><span class="tag">Kontributif</span></div>
+              <p class="ledger__desc">Kegiatan KLIK untuk mengembangkan literasi dan kemampuan logika di dua panti asuhan.</p>
+              <p class="ledger__process"><span>Proses</span> Proposal <i>→</i> Asistensi <i>→</i> Pelaksanaan <i>→</i> Evaluasi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>KLIK di Panti BJ Habibie dan Sohibul Yatim</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">06</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Buku Warga</h3><span class="tag">Insight</span></div>
+              <p class="ledger__desc">Buku warga memuat profil dan kesan pesan Mas dan Mbak warga, diisi lewat sesi sharing.</p>
+              <p class="ledger__process"><span>Proses</span> Sistem <i>→</i> Desain <i>→</i> Sharing <i>→</i> Pengisian</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Softfile Buku Warga HIMADATA-ITS</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 PENUGASAN 03 -->
+    <section class="slide slide--paper" id="s7" data-title="Penugasan 03" data-kind="Lembar" data-theme="light" aria-labelledby="s7-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">07</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Penugasan 03 / Lembar</span><span class="kicker__aside">07, 08, 09</span>
+        </p>
+        <h2 class="headline headline--one" id="s7-title" data-anim style="--d:60ms">Bendera, ikrar, dan representasi.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Penugasan terakhir mengubah pemahaman menjadi karya fisik dan komitmen bersama.</p>
+
+        <div class="ledger" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">07</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Bendera HIMADATA-ITS</h3><span class="tag">Dedikasi</span></div>
+              <p class="ledger__desc">Membuat bendera himpunan sambil mempelajari elemen, makna, dan sejarah logonya.</p>
+              <p class="ledger__process"><span>Proses</span> Material <i>→</i> Asistensi kain <i>→</i> Sketsa <i>→</i> Cat <i>→</i> Serah</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Bendera HIMADATA-ITS 7 x 9 meter</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">08</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Ikrar Angkatan</h3><span class="tag">Komitmen</span></div>
+              <p class="ledger__desc">Merumuskan komitmen angkatan untuk HIMADATA-ITS dari hasil jaras dan asistensi.</p>
+              <p class="ledger__process"><span>Proses</span> Jaras <i>→</i> Olah jawaban <i>→</i> Rumus <i>→</i> Fiksasi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Ikrar NEXORIA</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">09</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Bendera Angkatan</h3><span class="tag">Representatif</span></div>
+              <p class="ledger__desc">Mewujudkan identitas NEXORIA secara fisik lewat bendera kain satin dari vendor terpilih.</p>
+              <p class="ledger__process"><span>Proses</span> Vendor <i>→</i> Asistensi <i>→</i> Fiksasi <i>→</i> Produksi</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">Output</span><p>Bendera logo NEXORIA</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 BENANG MERAH PENUGASAN -->
+    <section class="slide slide--cobalt slide--thread" id="s8" data-title="Benang merah penugasan" data-kind="Nilai" data-theme="dark" aria-labelledby="s8-title">
+      <div class="slide__inner">
+        <div class="thread__head">
+          <div>
+            <p class="kicker" data-anim>
+              <span class="kicker__index">08</span><span class="kicker__sep" aria-hidden="true"></span>
+              <span>Benang merah 01 / Penugasan</span>
+            </p>
+            <h2 class="thread__title" id="s8-title" data-anim style="--d:70ms">Sense of<br>Belonging</h2>
+          </div>
+          <div class="thread__definition" data-anim style="--d:160ms">
+            <span class="thread__label">Definisi</span>
+            <p>Rasa nyaman diterima, dihargai, dan merasa menjadi bagian penting dalam suatu kelompok, komunitas, atau organisasi.</p>
+          </div>
+        </div>
+
+        <div class="thread__body">
+          <p class="thread__claim" data-anim style="--d:240ms">Sembilan penugasan bergerak di dua arah: mengikat angkatan, dan mengikat hubungan dengan <span class="nowrap">HIMADATA-ITS</span>.</p>
+
+          <div class="thread__cols" data-anim style="--d:300ms">
+            <div class="thread__col">
+              <span class="thread__col-label">Ke dalam angkatan</span>
+              <ul>
+                <li>Buku Angkatan</li>
+                <li>Internalisasi</li>
+                <li>Identitas Angkatan</li>
+              </ul>
+              <p>Mengenal tiap orang, merawat kedekatan, lalu merumuskan identitas bersama.</p>
+            </div>
+            <div class="thread__col">
+              <span class="thread__col-label">Ke HIMADATA-ITS</span>
+              <ul>
+                <li>Buku Warga</li>
+                <li>Bendera HIMADATA-ITS</li>
+              </ul>
+              <p>Menimba wawasan dari warga dan memberi kembali lewat karya untuk himpunan.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="thread__source" data-anim style="--d:360ms">Definisi dan korelasi mengikuti tabel benang merah penugasan pada laporan.</p>
+      </div>
+    </section>
+
+    <!-- 09 ROADMAP PELATIHAN -->
+    <section class="slide slide--paper" id="s9" data-title="Roadmap pelatihan" data-kind="Rute" data-theme="light" aria-labelledby="s9-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">09</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Rute 02 / Pelatihan</span><span class="kicker__aside">10 kegiatan</span>
+        </p>
+        <div class="title-row">
+          <h2 class="headline headline--one" id="s9-title" data-anim style="--d:60ms">Dari wawasan ke tanggung jawab.</h2>
+          <p class="title-row__note" data-anim style="--d:120ms">Empat fase baca, sepuluh pelatihan. Setiap sesi menyumbang satu nilai besar.</p>
+        </div>
+
+        <div class="route-board" data-anim style="--d:200ms">
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--ink">
+              <span>Fase 01</span><strong>Wawasan</strong><em>02</em>
+            </div>
+            <div class="route-row__stops" style="--stops:2">
+              <article class="stop">
+                <span class="stop__no">01</span>
+                <div class="stop__body"><h3>Glotion</h3><p>Peluang internasional dan strategi seleksi.</p></div>
+                <span class="tag">Adaptif</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">02</span>
+                <div class="stop__body"><h3>Expresso</h3><p>Struktur dan program kerja HIMADATA-ITS.</p></div>
+                <span class="tag">Kontribusi</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--ink">
+              <span>Fase 02</span><strong>Nalar</strong><em>03</em>
+            </div>
+            <div class="route-row__stops" style="--stops:3">
+              <article class="stop">
+                <span class="stop__no">03</span>
+                <div class="stop__body"><h3>Entrepreneur Workshop</h3><p>Business case dan business deck.</p></div>
+                <span class="tag">Analitis</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">04</span>
+                <div class="stop__body"><h3>Betakastrat</h3><p>Isu sosial-politik dan peran mahasiswa.</p></div>
+                <span class="tag">Kritis</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">05</span>
+                <div class="stop__body"><h3>SICT</h3><p>Survei dan dashboard Power BI.</p></div>
+                <span class="tag">Kompeten</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--ink">
+              <span>Fase 03</span><strong>Peran</strong><em>03</em>
+            </div>
+            <div class="route-row__stops" style="--stops:3">
+              <article class="stop">
+                <span class="stop__no">06</span>
+                <div class="stop__body"><h3>Career Path</h3><p>Empat bidang keprofesian DSB.</p></div>
+                <span class="tag">Visioner</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">07</span>
+                <div class="stop__body"><h3>PINION</h3><p>CV, LinkedIn, dan personal branding.</p></div>
+                <span class="tag">Profesional</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">08</span>
+                <div class="stop__body"><h3>BMS</h3><p>Branding, desain, dan konten media.</p></div>
+                <span class="tag">Komunikatif</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="route-row">
+            <div class="route-row__phase route-row__phase--ink">
+              <span>Fase 04</span><strong>Tanggung Jawab</strong><em>02</em>
+            </div>
+            <div class="route-row__stops" style="--stops:2">
+              <article class="stop">
+                <span class="stop__no">09</span>
+                <div class="stop__body"><h3>Mengenal HIMADATA-ITS</h3><p>Identitas, budaya, Mars, dan Vivat.</p></div>
+                <span class="tag">Sense of Belonging</span>
+              </article>
+              <article class="stop">
+                <span class="stop__no">10</span>
+                <div class="stop__body"><h3>AD/ART</h3><p>AD, ART, GBHK, dan PPSDM.</p></div>
+                <span class="tag">Tanggung Jawab</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <p class="route-note" data-anim style="--d:300ms">Nilai besar mengikuti tabel benang merah pelatihan pada laporan.</p>
+      </div>
+    </section>
+
+    <!-- 10 PELATIHAN 01 -->
+    <section class="slide slide--paper" id="s10" data-title="Pelatihan 01" data-kind="Lembar" data-theme="light" aria-labelledby="s10-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">10</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Pelatihan 01 / Lembar</span><span class="kicker__aside">01 sampai 04</span>
+        </p>
+        <h2 class="headline headline--one" id="s10-title" data-anim style="--d:60ms">Membuka wawasan dan nalar.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Empat sesi pertama memperkenalkan dunia luar, organisasi, bisnis, dan isu publik.</p>
+
+        <div class="ledger ledger--dense" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">01</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Glotion</h3><span class="tag">Adaptif</span></div>
+              <p class="ledger__desc">Pengenalan program internasional, prosedur pendaftaran, persyaratan administrasi, dan strategi menghadapi seleksi.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Rencana <i>→</i> Video</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Video rencana International Exposure</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">02</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Expresso</h3><span class="tag">Kontribusi</span></div>
+              <p class="ledger__desc">Pengenalan HIMADATA-ITS, Kabinet Cakra Arah, program kerja divisi dan departemen, serta stakeholder.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Review <i>→</i> Organigram</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Video review materi, delegasi IHMSI, dan organigram</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">03</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Entrepreneur Workshop</h3><span class="tag">Analitis</span></div>
+              <p class="ledger__desc">Pengenalan Business Case Competition dan teknik menyusun business deck yang efektif.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> BCC <i>→</i> Business deck</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Business deck dari BCC Entrepreneurship HIMADATA-ITS</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">04</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Betakastrat</h3><span class="tag">Kritis</span></div>
+              <p class="ledger__desc">Pembahasan isu sosial-politik dan peran mahasiswa dalam menyikapi serta mengawal kebijakan publik.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Resume <i>→</i> Infografis</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Resume dan infografis isu sosial-politik</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 PELATIHAN 02 -->
+    <section class="slide slide--paper" id="s11" data-title="Pelatihan 02" data-kind="Lembar" data-theme="light" aria-labelledby="s11-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">11</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Pelatihan 02 / Lembar</span><span class="kicker__aside">05 sampai 07</span>
+        </p>
+        <h2 class="headline headline--one" id="s11-title" data-anim style="--d:60ms">Mengasah data, arah, dan citra.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Tiga sesi ini menghubungkan keterampilan teknis dengan pilihan karier dan identitas profesional.</p>
+
+        <div class="ledger" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">05</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>SICT</h3><span class="tag">Kompeten</span></div>
+              <p class="ledger__desc">Penerapan statistika di industri, penyusunan survei, serta pengolahan dan visualisasi data dengan Power BI.</p>
+              <p class="ledger__process"><span>Proses</span> Survei <i>→</i> Olah data <i>→</i> Dashboard</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Dashboard interaktif dari survei kelompok</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">06</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Career Path</h3><span class="tag">Visioner</span></div>
+              <p class="ledger__desc">Pengenalan empat bidang keprofesian, yaitu Industri, Statistika, Komputasi, dan Keuangan, bersama angkatan 2023 dan 2024.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Diskusi <i>→</i> Video</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Video bidang keprofesian pilihan</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">07</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>PINION</h3><span class="tag">Profesional</span></div>
+              <p class="ledger__desc">Pelatihan personal branding, penyusunan CV, profil LinkedIn, dan motivation letter.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> CV <i>→</i> LinkedIn</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>CV dan profil LinkedIn</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 PELATIHAN 03 -->
+    <section class="slide slide--paper" id="s12" data-title="Pelatihan 03" data-kind="Lembar" data-theme="light" aria-labelledby="s12-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">12</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Pelatihan 03 / Lembar</span><span class="kicker__aside">08 sampai 10</span>
+        </p>
+        <h2 class="headline headline--one" id="s12-title" data-anim style="--d:60ms">Menutup dengan identitas dan tanggung jawab.</h2>
+        <p class="lede lede--wide" data-anim style="--d:120ms">Tiga sesi terakhir mengembalikan bekal profesional ke dalam organisasi.</p>
+
+        <div class="ledger" data-anim style="--d:190ms">
+          <article class="ledger__row">
+            <span class="ledger__no">08</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>BMS</h3><span class="tag">Komunikatif</span></div>
+              <p class="ledger__desc">Dasar branding, prinsip desain grafis, dan pengembangan konten kreatif untuk kebutuhan media.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Desain <i>→</i> Konten</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Infografis atau video mengenai DSB ITS</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">09</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>Mengenal HIMADATA-ITS</h3><span class="tag">Sense of Belonging</span></div>
+              <p class="ledger__desc">Identitas, nilai, dan budaya HIMADATA-ITS, termasuk Mars dan Vivat Statistika ITS.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Lirik <i>→</i> Nada</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Penguasaan Mars dan Vivat Statistika ITS</p></div>
+          </article>
+
+          <article class="ledger__row">
+            <span class="ledger__no">10</span>
+            <div class="ledger__main">
+              <div class="ledger__titleline"><h3>AD/ART</h3><span class="tag">Tanggung Jawab</span></div>
+              <p class="ledger__desc">Konstitusi dan pedoman organisasi: AD, ART, GBHK, dan PPSDM.</p>
+              <p class="ledger__process"><span>Proses</span> Materi <i>→</i> Resume</p>
+            </div>
+            <div class="ledger__side"><span class="ledger__label">KPP / Output</span><p>Resume materi AD/ART, GBHK, dan PPSDM</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 BENANG MERAH PELATIHAN -->
+    <section class="slide slide--ink slide--thread" id="s13" data-title="Benang merah pelatihan" data-kind="Nilai" data-theme="dark" aria-labelledby="s13-title">
+      <div class="slide__inner">
+        <div class="thread__head">
+          <div>
+            <p class="kicker" data-anim>
+              <span class="kicker__index">13</span><span class="kicker__sep" aria-hidden="true"></span>
+              <span>Benang merah 02 / Pelatihan</span>
+            </p>
+            <h2 class="thread__title" id="s13-title" data-anim style="--d:70ms">Profesional</h2>
+          </div>
+          <div class="thread__definition" data-anim style="--d:160ms">
+            <span class="thread__label">Definisi</span>
+            <p>Karakter yang mampu menjalankan peran dan tanggung jawab secara kompeten.</p>
+          </div>
+        </div>
+
+        <p class="thread__claim thread__claim--wide" data-anim style="--d:230ms">Sepuluh pelatihan menanamkan sepuluh nilai. Kesepuluhnya bertemu di satu karakter.</p>
+
+        <div class="value-grid" data-anim style="--d:290ms">
+          <div class="value-row"><span class="value-row__no">01</span><strong>Adaptif</strong><small>Glotion</small></div>
+          <div class="value-row"><span class="value-row__no">02</span><strong>Kontribusi</strong><small>Expresso</small></div>
+          <div class="value-row"><span class="value-row__no">03</span><strong>Analitis</strong><small>Entrepreneur Workshop</small></div>
+          <div class="value-row"><span class="value-row__no">04</span><strong>Kritis</strong><small>Betakastrat</small></div>
+          <div class="value-row"><span class="value-row__no">05</span><strong>Kompeten</strong><small>SICT</small></div>
+          <div class="value-row"><span class="value-row__no">06</span><strong>Visioner</strong><small>Career Path</small></div>
+          <div class="value-row"><span class="value-row__no">07</span><strong>Profesional</strong><small>PINION</small></div>
+          <div class="value-row"><span class="value-row__no">08</span><strong>Komunikatif</strong><small>BMS</small></div>
+          <div class="value-row"><span class="value-row__no">09</span><strong>Sense of Belonging</strong><small>Mengenal HIMADATA-ITS</small></div>
+          <div class="value-row"><span class="value-row__no">10</span><strong>Tanggung Jawab</strong><small>AD/ART</small></div>
+        </div>
+
+        <p class="thread__source" data-anim style="--d:350ms">Nilai besar mengikuti tabel benang merah pelatihan pada laporan.</p>
+      </div>
+    </section>
+
+    <!-- 14 ARTEFAK -->
+    <section class="slide slide--paper" id="s14" data-title="Artefak" data-kind="Hasil" data-theme="light" aria-labelledby="s14-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">14</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Artefak / Hasil</span><span class="kicker__aside">10 yang tertinggal</span>
+        </p>
+        <div class="title-row">
+          <h2 class="headline headline--one" id="s14-title" data-anim style="--d:60ms">Benda, dokumen, dan kegiatan yang bisa ditunjuk.</h2>
+          <p class="title-row__note" data-anim style="--d:120ms">Kaderisasi tidak berhenti di catatan. Hasilnya dipakai, ditunjukkan, dan diwariskan.</p>
+        </div>
+
+        <div class="artifact">
+          <div class="artifact__feature" data-anim style="--d:200ms">
+            <p class="artifact__big"><span>7</span> x <span>9</span></p>
+            <p class="artifact__unit">meter</p>
+            <p class="artifact__caption">Bendera HIMADATA-ITS</p>
+            <div class="artifact__rule" aria-hidden="true"></div>
+            <p class="artifact__small">Dibuat dan dipelajari maknanya oleh angkatan, dari material sampai penyerahan.</p>
+          </div>
+
+          <ol class="inventory" data-anim style="--d:260ms">
+            <li><span class="inventory__no">01</span><div><strong>Bendera HIMADATA-ITS</strong><small>Karya, kain 7 x 9 meter</small></div></li>
+            <li><span class="inventory__no">02</span><div><strong>Bendera NEXORIA</strong><small>Karya, kain satin</small></div></li>
+            <li><span class="inventory__no">03</span><div><strong>Buku Angkatan</strong><small>Dokumen</small></div></li>
+            <li><span class="inventory__no">04</span><div><strong>Buku Warga HIMADATA-ITS</strong><small>Dokumen</small></div></li>
+            <li><span class="inventory__no">05</span><div><strong>Ikrar NEXORIA</strong><small>Dokumen</small></div></li>
+            <li><span class="inventory__no">06</span><div><strong>Identitas NEXORIA</strong><small>Dokumen</small></div></li>
+            <li><span class="inventory__no">07</span><div><strong>Video branding BSO</strong><small>Media</small></div></li>
+            <li><span class="inventory__no">08</span><div><strong>Dashboard SICT</strong><small>Media</small></div></li>
+            <li><span class="inventory__no">09</span><div><strong>3 bonding kelompok + 1 komunal</strong><small>Kegiatan</small></div></li>
+            <li><span class="inventory__no">10</span><div><strong>KLIK di 2 panti asuhan</strong><small>Kegiatan</small></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 IDENTITAS -->
+    <section class="slide slide--paper" id="s15" data-title="Identitas NEXORIA" data-kind="Identitas" data-theme="light" aria-labelledby="s15-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">15</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Identitas / NEXORIA</span><span class="kicker__aside">Angkatan 2025</span>
+        </p>
+        <div class="identity__head">
+          <h2 class="headline headline--one" id="s15-title" data-anim style="--d:60ms">Nexus dan Gloria.</h2>
+          <p class="lede" data-anim style="--d:120ms">Nama angkatan menggabungkan dua kata Latin: nexus, ikatan atau hubungan, dan gloria, kejayaan.</p>
+        </div>
+
+        <div class="identity">
+          <div class="etymology" data-anim style="--d:200ms">
+            <div class="etymology__row">
+              <span class="etymology__word">Nexus</span>
+              <span class="etymology__lang">Latin</span>
+              <span class="etymology__mean">Ikatan, hubungan</span>
+            </div>
+            <div class="etymology__row">
+              <span class="etymology__word">Gloria</span>
+              <span class="etymology__lang">Latin</span>
+              <span class="etymology__mean">Kejayaan</span>
+            </div>
+            <div class="etymology__row etymology__row--total">
+              <span class="etymology__word">Nexoria</span>
+              <span class="etymology__lang">Nama angkatan</span>
+              <span class="etymology__mean">Keberhasilan bersama melalui keterhubungan, integrasi, dan kolaborasi.</span>
+            </div>
+          </div>
+
+          <aside class="character" data-anim style="--d:260ms">
+            <img class="character__mark" src="assets/logo-nexoria.png" alt="" width="2035" height="1267">
+            <p class="side-label">Karakteristik angkatan</p>
+            <h3>Integratif</h3>
+            <p>Keragaman yang membaur menjadi satu kesatuan.</p>
+            <p class="character__data">142 suara, 411 poin</p>
+            <p class="character__source">Voting karakteristik angkatan 2025</p>
+          </aside>
+        </div>
+
+        <div class="slogan" data-anim style="--d:330ms">
+          <span class="slogan__label">Slogan</span>
+          <p class="slogan__line">Satu Asa, Satu Cerita, Satu Keluarga.</p>
+          <p class="slogan__gloss">Harapan yang sama, perjalanan yang sama, rumah yang sama.</p>
+        </div>
+
+        <p class="note note--source" data-anim style="--d:380ms">Sumber: Etymonline untuk nexus dan gloria, KBBI untuk integratif.</p>
+      </div>
+    </section>
+
+    <!-- 16 PENUTUP -->
+    <section class="slide slide--closing slide--cobalt" id="s16" data-title="Penutup" data-kind="Penutup" data-theme="dark" aria-labelledby="s16-title">
+      <div class="slide__inner">
+        <p class="kicker" data-anim>
+          <span class="kicker__index">16</span><span class="kicker__sep" aria-hidden="true"></span>
+          <span>Output Kaderisasi / 2025</span>
+        </p>
+
+        <div class="closing">
+          <div class="closing__main">
+            <p class="closing__mark" data-anim style="--d:80ms">NEXORIA</p>
+            <div class="closing__teeth" aria-hidden="true" data-anim style="--d:150ms"></div>
+            <h2 class="closing__title" id="s16-title" data-anim style="--d:210ms">Satu Asa,<br>Satu Cerita,<br>Satu Keluarga.</h2>
+          </div>
+
+          <aside class="closing__aside" data-anim style="--d:300ms">
+            <p class="closing__line">Selaras berkarya,<br>bersama berdaya.</p>
+            <p class="closing__meta">Departemen Statistika Bisnis<br>Fakultas Vokasi ITS<br>Angkatan 2025</p>
+            <p class="closing__ig">@DSBITS25</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="chrome" id="chrome" aria-label="Navigasi presentasi" tabindex="-1">
+    <div class="chrome__brand" aria-hidden="true"><span>NEXORIA</span><span>2025</span></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <nav class="chrome__controls" aria-label="Navigasi slide" tabindex="-1">
+      <p class="counter" aria-hidden="true"><span id="currentNum">01</span><span class="counter__slash">/</span><span id="totalNum">16</span></p>
+      <button class="icon-btn" id="prevBtn" type="button" aria-label="Slide sebelumnya">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+      <button class="icon-btn" id="nextBtn" type="button" aria-label="Slide berikutnya">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+      <button class="text-btn" id="overviewBtn" type="button" aria-label="Buka daftar slide" aria-haspopup="dialog">Daftar</button>
+      <button class="icon-btn" id="fullBtn" type="button" aria-label="Masuk layar penuh" aria-pressed="false">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
+    </nav>
   </footer>
-</section>
 
-<!-- FAB & PANEL -->
-<button id="fabBtn" aria-haspopup="dialog" aria-controls="panel">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-  <span class="fab-lbl">Sesuaikan</span>
-</button>
-<div id="scrim"></div>
-<aside id="panel" role="dialog" aria-modal="true" aria-label="Sesuaikan buku">
-  <div class="panel-head">
-    <div style="flex:1"><h3>Sesuaikan Buku</h3><p>Semua perubahan langsung terlihat ✨</p></div>
-    <button class="icon-btn" id="closePanel" aria-label="Tutup panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-  </div>
-  <div class="panel-body">
-    <div class="p-sec">
-      <h4>Warga Baru</h4>
-      <div class="field"><label for="cName">Nama lengkap</label><input id="cName" type="text" maxlength="48"></div>
-      <div class="field"><label for="cTag">Pesan pembuka (sampul)</label><textarea id="cTag" rows="3" maxlength="200"></textarea></div>
-    </div>
-    <div class="p-sec">
-      <h4>Aksen Warna</h4>
-      <div id="accentRow">
-        <button class="swatch act" data-a="merah" style="background:linear-gradient(135deg,#d90429,#ef233c);color:#d90429" aria-label="Merah"></button>
-        <button class="swatch" data-a="emas" style="background:linear-gradient(135deg,#f2b705,#ffd166);color:#f2b705" aria-label="Emas Garuda"></button>
-        <button class="swatch" data-a="hijau" style="background:linear-gradient(135deg,#2f9e44,#74c69d);color:#2f9e44" aria-label="Hijau paspor"></button>
-        <button class="swatch" data-a="biru" style="background:linear-gradient(135deg,#1d6fa5,#74c0fc);color:#1d6fa5" aria-label="Biru laut"></button>
+  <p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
+
+  <dialog class="overview" id="overview" aria-labelledby="overviewTitle">
+    <div class="overview__head">
+      <div>
+        <p class="kicker"><span class="kicker__index">16</span><span class="kicker__sep" aria-hidden="true"></span><span>Daftar</span></p>
+        <h2 id="overviewTitle">Semua slide</h2>
       </div>
+      <button class="icon-btn" id="closeOverview" type="button" aria-label="Tutup daftar">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+      </button>
     </div>
-    <div class="p-sec">
-      <h4>Foto Kenangan</h4>
-      <div class="field"><label for="cCap">Caption untuk foto baru</label><input id="cCap" type="text" maxlength="70" placeholder="Kenangan baru ✨"></div>
-      <label class="upload-zone" for="fileIn">
-        <span class="uz-ic">📷</span><b>Pilih foto… (bisa banyak)</b><span>JPG / PNG — langsung masuk album</span>
-      </label>
-      <input id="fileIn" type="file" accept="image/*" multiple class="hidden">
-      <p class="p-note"><span id="upCount">0</span> foto tambahan tersimpan di perangkat ini (maks 12).</p>
-    </div>
-    <div class="p-sec">
-      <h4>Bagikan & Lainnya</h4>
-      <div class="p-actions">
-        <button class="btn primary block" id="shareBtn">🔗 Salin Tautan Buku</button>
-        <button class="btn danger-ghost block" id="resetBtn">↺ Kembalikan ke contoh awal</button>
-      </div>
-      <p class="p-note">Tautan membawa nama & pesan pembuka — cocok dikirim langsung ke orangnya atau ke grup keluarga besar.</p>
-    </div>
-  </div>
-</aside>
+    <div class="overview__grid" id="overviewGrid"></div>
+  </dialog>
 
-<!-- LIGHTBOX -->
-<div id="lb" role="dialog" aria-modal="true" aria-label="Lihat foto">
-  <span id="lbCount">1 / 18</span>
-  <button class="lb-btn" id="lbClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-  <button class="lb-btn" id="lbPrev" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-  <button class="lb-btn" id="lbNext" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
-  <figure class="lb-fig">
-    <img id="lbImg" src="" alt="">
-    <div class="lb-cap-row"><span id="lbCap"></span><span id="lbMeta"></span><a id="lbOpen" href="#" target="_blank" rel="noopener">Buka foto ↗</a></div>
-  </figure>
-</div>
-
-<div id="toasts" aria-live="polite"></div>
-<noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#d90429;color:#fff;text-align:center;padding:12px;z-index:999;font-weight:700">Aktifkan JavaScript untuk membuka buku ini 🇮🇩</div></noscript>
-
-<script>
-'use strict';
-/* ================= UTIL ================= */
-const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const store={
-  get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
-  del(k){try{localStorage.removeItem(k)}catch(e){}}
-};
-const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-const CAT_ICON={nusantara:'🌴',kuliner:'🍜',kebersamaan:'🤝',momen:'✨'};
-const FALL_HUES=[['#7a0c1e','#f2b705'],['#123524','#74c69d'],['#1d6fa5','#74c0fc'],['#8d0801','#ffd166']];
-window.__phFail=function(img){
-  img.onerror=null;
-  const cap=(img.dataset.cap||'Kenangan').slice(0,40);
-  const icon=CAT_ICON[img.dataset.cat]||'🇮🇩'.length?'✨':'✨';
-  const h=FALL_HUES[(cap.length+cap.charCodeAt(0))%FALL_HUES.length];
-  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${h[0]}'/><stop offset='1' stop-color='${h[1]}'/></linearGradient></defs><rect width='800' height='1000' fill='url(#g)'/><circle cx='640' cy='180' r='150' fill='rgba(255,255,255,.12)'/><circle cx='140' cy='820' r='200' fill='rgba(0,0,0,.14)'/><rect x='250' y='330' width='300' height='100' fill='%23e4032e' opacity='.9'/><rect x='250' y='430' width='300' height='100' fill='white' opacity='.9'/><text x='400' y='640' font-size='40' text-anchor='middle' fill='rgba(255,255,255,.92)' font-family='Georgia'>${cap.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text></svg>`;
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-};
-const relTime=ts=>{const d=Date.now()-ts,m=Math.floor(d/60000);if(m<1)return'Baru saja';if(m<60)return m+' mnt lalu';const h=Math.floor(m/60);if(h<24)return h+' jam lalu';return Math.floor(h/24)+' hari lalu'};
-const flagSVG=(w=800,h=1000)=>{
-  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fdf6e9'/><stop offset='1' stop-color='%23f2b705'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23bg)'/><g opacity='.25' stroke='%23d90429' stroke-width='3'>${Array.from({length:12},(_,i)=>`<line x1='400' y1='430' x2='${400+560*Math.cos(i*Math.PI/6)}' y2='${430+560*Math.sin(i*Math.PI/6)}'/>`).join('')}</g><rect x='170' y='300' width='460' height='150' rx='6' fill='%23e4032e'/><rect x='170' y='450' width='460' height='150' rx='6' fill='white' stroke='%23d9c49a'/><rect x='150' y='280' width='14' height='360' rx='6' fill='%238a5a12'/><circle cx='157' cy='276' r='13' fill='%23f2b705'/><text x='400' y='740' font-size='52' text-anchor='middle' fill='%238d0801' font-family='Georgia' font-style='italic'>Merah Putih</text><text x='400' y='800' font-size='34' text-anchor='middle' fill='%236b5b45' font-family='Georgia'>17 • 8 • 1945</text></svg>`;
-  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replace(/%2523/g,'%23');
-};
-
-/* ================= DATA ================= */
-const SEED_CFG={name:'Sahabat Kami',tagline:'Resmi menjadi Warga Negara Indonesia. Mulai hari ini, merah putih bukan lagi warna tamu — ia warna rumahmu.',accent:'merah'};
-const ACCENTS={merah:['#d90429','#ef233c'],emas:['#f2b705','#ffd166'],hijau:['#2f9e44','#74c69d'],biru:['#1d6fa5','#74c0fc']};
-const P=(id,uns,cap,cat,year,place,rot,ratio,speed)=>({id,src:U(uns),cap,cat,year,place,rot,ratio,speed});
-const FLAG_CARD={id:'m3',src:flagSVG(),cap:'Merah putih: berani dan suci. Kini warnaku juga.',cat:'momen',year:2026,place:'Di hati',rot:-1.6,ratio:'r45',speed:.06,illustration:true};
-const SEED_PHOTOS=[
-  P('n1','1507525428034-b723cf961d3e','Pantai pertama: pasir putih, hati ikut cerah.','nusantara',2023,'Pantai',-2.2,'r34',.07),
-  P('n2','1570789210967-2cac24afeb00','Lautnya biru sekali — persis seperti di cerita orang.','nusantara',2024,'Kepulauan',1.8,'r45',-.05),
-  P('n3','1469474968028-56623f02e42e','Pendakian pertama. Napas habis, pemandangan menang.','nusantara',2023,'Gunung',-1.4,'r45',.09),
-  P('n4','1537996194471-e657df975ab4','Sawah bertingkat — hijau yang tidak ada di kamus.','nusantara',2024,'Sawah',2.4,'r34',-.06),
-  P('n5','1441974231531-c6227db76b6e','Hutan tropis: hujan, nyanyian, lumpur di sepatu.','nusantara',2023,'Hutan',-2.8,'r45',.05),
-  P('n6','1470252649378-9c29740c9fa8','Senja pertama yang bikin tidak ingin pulang.','nusantara',2022,'Senja',1.6,'r34',.1),
-  P('k1','1512058564366-18510be2db19','Nasi goreng pertama. Resmi: lidah +62.','kuliner',2022,'Warung',-1.8,'r45',-.07),
-  P('k2','1555939594-58d7cb561ad1','Sate malam Minggu — asapnya bagian dari bumbu.','kuliner',2023,'Kaki lima',2.2,'r34',.06),
-  P('k3','1495474472287-4d71bcdd2085','Kopi tubruk dan obrolan sampai warung tutup.','kuliner',2023,'Warkop',-2,'r11',.08),
-  P('k4','1540189549336-e6e99c3679fe','Belajar pesan: “pedasnya sedang saja, Bang.”','kuliner',2024,'Warung',1.4,'r45',-.05),
-  P('k5','1554118811-1e0d58224f24','Tempat favorit baru: kursi pojok, es teh manis.','kuliner',2024,'Kedai',-2.6,'r34',.07),
-  P('t1','1529156069898-49953e39b3ac','Teman-teman yang pelan-pelan jadi keluarga.','kebersamaan',2023,'Rumah',2,'r11',.05),
-  P('t2','1511632765486-a01980e01a18','Gotong royong pertama — capeknya dibagi rata.','kebersamaan',2024,'Kampung',-1.6,'r45',-.08),
-  P('t3','1529333166437-7750a6dd5a70','Malam perayaan: lagu, tawa, dangdut tipis-tipis.','kebersamaan',2025,'Halaman',2.6,'r34',.06),
-  P('t4','1517248135467-4c7edcad34c4','Makan besar keluarga baru. Tambah nasi, tambah saudara.','kebersamaan',2025,'Restoran',-2.2,'r45',.09),
-  P('m1','1477959858617-67f85cf4f1df','Kota baru, lampu-lampu, dan alamat yang akhirnya “pulang”.','momen',2022,'Kota',1.8,'r34',-.05),
-  P('m2','1519681393784-d120267933ba','Malam sebelum keputusan: bintang jadi saksi.','momen',2025,'Bukit',-1.4,'r45',.07),
-  FLAG_CARD
-];
-const now=Date.now();
-const SEED_MSGS=[
-  {id:'s1',name:'Pak RT',rel:'Tetangga',txt:'Selamat bergabung di lingkungan! Jangan kaget ya, kerja bakti Minggu pagi itu wajib hadir. 😄',likes:34,ts:now-2*3600e3,paper:'mint'},
-  {id:'s2',name:'Ibu Warung',rel:'Langganan',txt:'Mulai sekarang nasi gorengmu kutambah porsinya — harga tetangga! Selamat jadi warga sini, Nak.',likes:41,ts:now-3*3600e3,paper:'gold'},
-  {id:'s3',name:'Sahabat Lama',rel:'Sahabat',txt:'Dari “halo” jadi “apa kabar, warga?”. Aku saksi semua perjuanganmu. Bangga banget! 🎉',likes:29,ts:now-5*3600e3,paper:'rose'},
-  {id:'s4',name:'Keluarga Baru',rel:'Keluarga',txt:'Kini KTP-mu satu warna dengan hati kami. Selamat datang, saudara. Rumah ini rumahmu.',likes:52,ts:now-7*3600e3,paper:'gold'},
-  {id:'s5',name:'Teman Kantor',rel:'Rekan',txt:'Congrats! Sekarang kalau ditanya “orang mana?”, jawabannya sah: orang sini. Traktarannya ditunggu.',likes:21,ts:now-9*3600e3,paper:''},
-  {id:'s6',name:'Tetangga Sebelah',rel:'Tetangga',txt:'Selamat! Kalau butuh cabai atau bawang pas masak, pintu sebelah selalu terbuka. 🌶️',likes:18,ts:now-12*3600e3,paper:'mint'}
-];
-const CHECKS=[
-  {id:'ktp',t:'e-KTP',d:'Kartu identitas dengan NIK berlaku seumur hidup.'},
-  {id:'kk',t:'Kartu Keluarga',d:'Data keluarga diperbarui di Dukcapil.'},
-  {id:'npwp',t:'NPWP',d:'Identitas pajak — ikut membangun lewat pajak.'},
-  {id:'bpjs',t:'BPJS Kesehatan',d:'Berobat tenang, satu kartu untuk semua.'},
-  {id:'bank',t:'Rekening bank',d:'Transaksi lancar, dari warung sampai tiket.'},
-  {id:'sim',t:'SIM (kalau menyetir)',d:'Uji dulu ya — jalan raya butuh surat izin.'},
-  {id:'sila',t:'Hafal Pancasila',d:'Lima sila, satu kompas kebangsaan.'},
-  {id:'darurat',t:'Simpan nomor 112',d:'Nomor darurat. Semoga jarang dipakai.'}
-];
-const QUIZ=[
-  {q:'Apa dasar negara Indonesia?',o:['Pancasila','UUD 1945','Bhinneka Tunggal Ika','Sumpah Pemuda'],a:0,e:'Pancasila — lima sila, disahkan bersama UUD 1945 pada 18 Agustus 1945.'},
-  {q:'Semboyan pada pita yang dicengkeram Garuda adalah…',o:['Tut Wuri Handayani','Bhinneka Tunggal Ika','Merdeka atau Mati','Satu Nusa Satu Bangsa'],a:1,e:'Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu.'},
-  {q:'Pada bendera Merah Putih, warna merah melambangkan…',o:['Kesucian','Keberanian','Kemakmuran','Kemerdekaan'],a:1,e:'Merah = berani, putih = suci.'},
-  {q:'Berapa jumlah sila dalam Pancasila?',o:['3','4','5','6'],a:2,e:'Lima sila — dari Ketuhanan hingga Keadilan sosial.'},
-  {q:'Bahasa Indonesia diikrarkan sebagai bahasa persatuan pada…',o:['Kebangkitan Nasional 1908','Sumpah Pemuda 1928','Proklamasi 1945','Konferensi Meja Bundar 1949'],a:1,e:'Sumpah Pemuda, 28 Oktober 1928: satu nusa, satu bangsa, satu bahasa.'}
-];
-
-/* ================= STATE ================= */
-const state={
-  cfg:{...SEED_CFG,...store.get('wni.cfg',{})},
-  photos:store.get('wni.photos',[]),
-  userMsgs:store.get('wni.msgs',[]),
-  likes:new Set(store.get('wni.likes',[])),
-  checks:new Set(store.get('wni.check',[])),
-  filter:'all',checkCelebrated:false
-};
-const qp=new URLSearchParams(location.search);
-if(qp.get('n'))state.cfg.name=qp.get('n').slice(0,48);
-if(qp.get('t'))state.cfg.tagline=qp.get('t').slice(0,200);
-if(qp.get('a')&&ACCENTS[qp.get('a')])state.cfg.accent=qp.get('a');
-const master=()=>[...SEED_PHOTOS,...state.photos];
-const findPhoto=id=>master().find(p=>p.id===id);
-
-/* ================= TOAST ================= */
-function toast(msg,type='success',action){
-  const box=$('#toasts');
-  while(box.children.length>=3)box.firstChild.remove();
-  const el=document.createElement('div');
-  el.className='toast '+type;
-  const ic={success:'✅',info:'💡',warn:'⚠️'}[type]||'✨';
-  el.innerHTML=`<span class="t-ic">${ic}</span><span>${msg}</span>`;
-  let done=false;
-  const kill=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),320)};
-  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.fn();kill()};el.appendChild(b)}
-  box.appendChild(el);
-  setTimeout(kill,action?5200:3400);
-}
-
-/* ================= AUDIO ================= */
-const Sound=(()=>{
-  let ctx=null,master=null,ready=false,on=store.get('wni.sound',true);
-  function init(){if(ready)return;try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);ready=true}catch(e){}}
-  addEventListener('pointerdown',()=>{init();if(ctx&&ctx.state==='suspended')ctx.resume()},{passive:true});
-  function ok(){return on&&ready&&ctx&&ctx.state==='running'}
-  function tone(f,dur,type='sine',vol=.18,delay=0){if(!ok())return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
-  function noise(dur=.12,vol=.24,hp=800){if(!ok())return;const t=ctx.currentTime,len=Math.max(1,(dur*ctx.sampleRate)|0),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.buffer=buf;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(master);s.start(t)}
-  return{
-    pop(){noise(.13,.3,500);tone(300,.13,'triangle',.14);tone(170,.2,'sine',.1,.02)},
-    chime(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.5,'sine',.13,i*.09))},
-    plink(){tone(880,.12,'sine',.14);tone(1318,.18,'sine',.07,.03)},
-    shutter(){noise(.05,.24,2200);tone(1150,.05,'square',.05)},
-    buzz(){tone(150,.22,'sawtooth',.1);tone(110,.25,'sawtooth',.08,.05)},
-    isOn:()=>on,
-    toggle(){on=!on;store.set('wni.sound',on);return on}
-  };
-})();
-function syncSound(){const on=Sound.isOn();$('#sndOn').classList.toggle('hidden',!on);$('#sndOff').classList.toggle('hidden',on);$('#sndBtn').setAttribute('aria-pressed',on)}
-$('#sndBtn').addEventListener('click',()=>{const on=Sound.toggle();syncSound();toast(on?'Suara aktif 🔊':'Suara dimatikan 🔇','info');if(on)Sound.plink()});
-syncSound();
-
-/* ================= CONFETTI MERAH PUTIH ================= */
-const Confetti=(()=>{
-  const cv=$('#fx'),cx=cv.getContext('2d');
-  let W,H,parts=[],raf=0,last=0,running=false;
-  function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0)}
-  size();addEventListener('resize',size);
-  const cols=()=>{const s=getComputedStyle(document.documentElement);return['#e4032e','#ffffff',s.getPropertyValue('--accent').trim(),'#f2b705','#ef233c','#ffd166','#fffdf6']};
-  function add(p){parts.push(p);if(parts.length>900)parts.splice(0,parts.length-900)}
-  function burst(x,y,n=70,opt={}){
-    if(RM)n=Math.min(n,14);
-    const C=cols();
-    for(let i=0;i<n;i++){
-      const a=(opt.angle??-Math.PI/2)+(Math.random()-.5)*(opt.spread??Math.PI*.95);
-      const sp=(opt.power??9)*(.45+Math.random());
-      add({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:.16+Math.random()*.09,drag:.986,
-        w:5+Math.random()*7,h:8+Math.random()*9,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,
-        wob:Math.random()*6.28,ws:.06+Math.random()*.1,c:C[(Math.random()*C.length)|0],
-        shape:Math.random()<.22?'c':'r',life:0,ttl:150+Math.random()*80});
-    }
-    start();
-  }
-  function rain(n=160){
-    if(RM)n=20;
-    const C=cols();
-    for(let i=0;i<n;i++)add({x:Math.random()*W,y:-30-Math.random()*H*.4,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.05+Math.random()*.05,drag:.995,
-      w:5+Math.random()*7,h:9+Math.random()*10,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,
-      wob:Math.random()*6.28,ws:.05+Math.random()*.09,c:C[(Math.random()*C.length)|0],
-      shape:Math.random()<.25?'c':'r',life:0,ttl:340+Math.random()*120});
-    start();
-  }
-  function tick(t){
-    if(!parts.length){running=false;cx.clearRect(0,0,W,H);return}
-    const dt=clamp((t-last)/16.7,.4,2.5);last=t;
-    cx.clearRect(0,0,W,H);
-    parts=parts.filter(p=>{
-      p.vy+=p.g*dt;p.vx*=Math.pow(p.drag,dt);p.vy*=Math.pow(p.drag,dt);
-      p.x+=p.vx*dt+Math.sin(p.wob)*.6;p.y+=p.vy*dt;p.wob+=p.ws*dt;p.rot+=p.vr*dt;p.life+=dt;
-      if(p.y>H+50||p.life>p.ttl)return false;
-      const fade=p.ttl-p.life;cx.globalAlpha=fade<30?fade/30:1;
-      cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;
-      if(p.shape==='c'){cx.beginPath();cx.arc(0,0,p.w/2,0,6.29);cx.fill()}
-      else{cx.scale(1,Math.sin(p.wob)*.7+.35);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
-      cx.restore();return true;
-    });
-    cx.globalAlpha=1;
-    raf=requestAnimationFrame(tick);
-  }
-  function start(){if(running)return;running=true;last=performance.now();raf=requestAnimationFrame(tick)}
-  return{burst,rain};
-})();
-
-/* ================= BENDERA BERKIBAR (canvas) ================= */
-const Flag=(()=>{
-  const cv=$('#flagCv'),cx=cv.getContext('2d');
-  let W=480,H=320,tex=null,t=0,last=0,running=false,visible=true,gust=0;
-  function build(){
-    const box=cv.parentElement.getBoundingClientRect();
-    W=Math.max(240,Math.min(520,box.width-44));H=W*2/3;
-    const d=Math.min(devicePixelRatio||1,2);
-    cv.width=(W+44)*d;cv.height=(H+72)*d;
-    cv.style.width=(W+44)+'px';cv.style.height=(H+72)+'px';
-    cx.setTransform(d,0,0,d,0,0);
-    tex=document.createElement('canvas');tex.width=Math.round(W);tex.height=Math.round(H);
-    const tc=tex.getContext('2d');
-    tc.fillStyle='#e4032e';tc.fillRect(0,0,W,H/2);
-    tc.fillStyle='#ffffff';tc.fillRect(0,H/2,W,H/2);
-    tc.globalAlpha=.04;
-    for(let i=0;i<W;i+=4){tc.fillStyle=i%8?'#000':'#fff';tc.fillRect(i,0,2,H)}
-    tc.globalAlpha=1;
-    const g=tc.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(0,0,0,.12)');g.addColorStop(.25,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.05)');
-    tc.fillStyle=g;tc.fillRect(0,0,W,H);
-  }
-  function draw(time){
-    const CW=W+44,CH=H+72;
-    cx.clearRect(0,0,CW,CH);
-    const ox=28,oy=14,w=1+gust;
-    const sg=cx.createRadialGradient(ox+W/2,H+56,8,ox+W/2,H+56,W/2);
-    sg.addColorStop(0,'rgba(0,0,0,.3)');sg.addColorStop(1,'rgba(0,0,0,0)');
-    cx.fillStyle=sg;cx.beginPath();cx.ellipse(ox+W/2,H+56,W/2,11,0,0,6.29);cx.fill();
-    const pg=cx.createLinearGradient(8,0,20,0);pg.addColorStop(0,'#8a5a12');pg.addColorStop(.5,'#ffd166');pg.addColorStop(1,'#8a5a12');
-    cx.fillStyle=pg;cx.fillRect(12,8,7,H+50);
-    cx.beginPath();cx.arc(15.5,9,7,0,6.29);cx.fillStyle='#ffd166';cx.fill();cx.strokeStyle='#8a5a12';cx.lineWidth=1.5;cx.stroke();
-    const step=3;
-    for(let x=0;x<W;x+=step){
-      const p=x/W;
-      const ph1=x*.02-time*3.1,ph2=x*.045-time*5.3;
-      const amp=(3+24*p)*w;
-      const dy=Math.sin(ph1)*amp+Math.sin(ph2)*amp*.35;
-      const sh=Math.cos(ph1)*.5+Math.cos(ph2)*.2;
-      const hh=H*(1-.045*p*Math.abs(Math.sin(ph1)));
-      const yy=oy+dy+(H-hh)/2;
-      cx.drawImage(tex,x,0,step,H,ox+x,yy,step+.6,hh);
-      cx.fillStyle=sh>0?`rgba(255,255,255,${(sh*.15).toFixed(3)})`:`rgba(30,0,12,${(-sh*.2).toFixed(3)})`;
-      cx.fillRect(ox+x,yy,step+.6,hh);
-    }
-  }
-  function tick(ts){
-    if(!visible||document.hidden){running=false;return}
-    const dt=Math.min((ts-last)/1000,.05);last=ts;t+=dt;
-    gust*=Math.pow(.25,dt);
-    draw(t);requestAnimationFrame(tick);
-  }
-  function start(){if(running||RM)return;running=true;last=performance.now();requestAnimationFrame(tick)}
-  build();
-  if(RM)draw(.8);else start();
-  addEventListener('resize',()=>{build();if(RM)draw(.8)});
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()},{threshold:.05}).observe($('#sampul'));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
-  const hero=$('#sampul');
-  hero.addEventListener('pointermove',e=>{if(e.movementX)gust=clamp(gust+Math.abs(e.movementX)*.004,0,1.4)});
-  return{gust(v=1.6){gust=v;if(RM)draw(.8+Math.random())}};
-})();
-
-/* bunting umbul-umbul */
-(function(){
-  const svg=$('#bunting'),n=16,w=1440,h=52;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','none');
-  let d=`<path d="M0 6 Q ${w/2} 26 ${w} 6" fill="none" stroke="rgba(255,209,102,.7)" stroke-width="2"/>`;
-  const cols=['#e4032e','#fffdf6','#f2b705'];
-  for(let i=0;i<n;i++){
-    const x=(i+.5)*w/n,sag=Math.sin((i+.5)/n*Math.PI)*14;
-    const y=6+sag*.9;
-    d+=`<path d="M${x-16} ${y} L${x+16} ${y} L${x} ${y+30} Z" fill="${cols[i%3]}" opacity=".92"/>`;
-  }
-  svg.innerHTML=d;
-})();
-
-/* ================= APPLY CONFIG + KTP ================= */
-function nikFrom(name){
-  let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))>>>0;
-  let s='3175';for(let i=0;i<12;i++){h=(h*1103515245+12345)>>>0;s+=String(h%10)}
-  return s.replace(/(\d{4})(?=\d)/g,'$1 ').trim();
-}
-function applyCfg(){
-  const c=state.cfg,first=c.name.trim().split(/\s+/)[0]||'Sahabat';
-  $$('[data-name]').forEach(el=>el.textContent=c.name);
-  $$('[data-tagline]').forEach(el=>el.textContent=c.tagline);
-  $('#navName').textContent=first;
-  $('#hashTag').textContent='#'+first.replace(/[^A-Za-z0-9]/g,'')+'WargaBaru';
-  document.title=`Selamat Jadi Warga, ${c.name}! • Buku Kenangan`;
-  $('#ktpName').textContent=c.name.toUpperCase();
-  $('#ktpNik').textContent=nikFrom(c.name);
-  $('#ktpFoto').textContent=first.charAt(0).toUpperCase();
-  const[a,b]=ACCENTS[c.accent]||ACCENTS.merah;
-  document.documentElement.style.setProperty('--accent',a);
-  document.documentElement.style.setProperty('--accent2',b);
-  $$('#accentRow .swatch').forEach(s=>s.classList.toggle('act',s.dataset.a===c.accent));
-}
-let cfgTimer;
-function saveCfg(){clearTimeout(cfgTimer);cfgTimer=setTimeout(()=>store.set('wni.cfg',state.cfg),300)}
-$('#ktpCard').addEventListener('click',function(){this.classList.toggle('flip');this.setAttribute('aria-pressed',this.classList.contains('flip'));Sound.shutter()});
-
-/* ================= GALERI ================= */
-const grid=$('#grid');
-function photoHTML(p,i){
-  const del=p.uploaded?`<button class="ph-del" data-del="${p.id}" aria-label="Hapus foto">✕</button>`:'';
-  const tape=['red','gold','green'][i%3];
-  return`<div class="ph-wrap" data-speed="${p.speed}">
-    <figure class="polaroid rv ${p.ratio}" style="--rot:${p.rot}deg;--d:${(i%4)*.07}s" data-cat="${p.cat}" data-id="${p.id}" tabindex="0" role="button" aria-label="Buka foto: ${esc(p.cap)}">
-      <span class="ptape ${tape}"></span>${del}
-      <div class="ph-img"><img loading="lazy" decoding="async" src="${p.src}" alt="${esc(p.cap)}" data-cap="${esc(p.cap)}" data-cat="${p.cat}" onerror="__phFail(this)"></div>
-      <figcaption><span class="cap">${esc(p.cap)}</span><span class="meta">📍 ${esc(p.place)} • ${p.year}</span></figcaption>
-    </figure></div>`;
-}
-function renderGallery(){
-  grid.innerHTML=master().map(photoHTML).join('');
-  applyFilter();refreshPlx();observeRv(grid);
-}
-function applyFilter(){
-  $$('.ph-wrap',grid).forEach(w=>{
-    const f=$('.polaroid',w).dataset.cat;
-    w.classList.toggle('hide',state.filter!=='all'&&f!==state.filter);
-  });
-  updateCount();
-}
-function visiblePhotos(){return $$('.ph-wrap:not(.hide) .polaroid',grid).map(el=>findPhoto(el.dataset.id)).filter(Boolean)}
-function updateCount(){$('#fotoCount').textContent=visiblePhotos().length+' kenangan';$('#upCount').textContent=state.photos.length}
-$('#filterBar').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  $$('#filterBar .chip').forEach(c=>c.classList.toggle('act',c===b));
-  state.filter=b.dataset.f;applyFilter();Sound.plink();
-});
-grid.addEventListener('click',e=>{
-  const del=e.target.closest('[data-del]');
-  if(del){e.stopPropagation();deletePhoto(del.dataset.del);return}
-  const fig=e.target.closest('.polaroid');
-  if(fig){const list=visiblePhotos();openLb(list,list.findIndex(p=>p.id===fig.dataset.id))}
-});
-grid.addEventListener('keydown',e=>{
-  if(e.key!=='Enter'&&e.key!==' ')return;
-  const fig=e.target.closest('.polaroid');
-  if(fig){e.preventDefault();const list=visiblePhotos();openLb(list,list.findIndex(p=>p.id===fig.dataset.id))}
-});
-function deletePhoto(id){
-  const idx=state.photos.findIndex(p=>p.id===id);if(idx<0)return;
-  const[ph]=state.photos.splice(idx,1);store.set('wni.photos',state.photos);renderGallery();
-  toast('Foto dihapus.','warn',{label:'Urungkan',fn(){state.photos.splice(idx,0,ph);store.set('wni.photos',state.photos);renderGallery();toast('Foto dikembalikan ✨')}});
-}
-(function(){
-  const ids=['n1','k1','t1','n3','k2','t3','m2','n4'];
-  const html=ids.map(id=>{const p=findPhoto(id);return`<img loading="lazy" decoding="async" data-id="${id}" src="${p.src.replace('w=900','w=420')}" alt="${esc(p.cap)}" data-cap="${esc(p.cap)}" data-cat="${p.cat}" onerror="__phFail(this)">`}).join('');
-  $('#stripTrack').innerHTML=html+`<span aria-hidden="true" style="display:contents">${html}</span>`;
-  $('#stripTrack').addEventListener('click',e=>{
-    const img=e.target.closest('img[data-id]');if(!img)return;
-    const all=master();openLb(all,all.findIndex(p=>p.id===img.dataset.id));
-  });
-})();
-$('#sumThumb').src=flagSVG(500,540);
-
-/* ================= LIGHTBOX ================= */
-const lb=$('#lb');let lbList=[],lbIdx=0,lbLastFocus=null,locks=0;
-function lock(on){locks=Math.max(0,locks+(on?1:-1));document.body.style.overflow=locks?'hidden':''}
-function openLb(list,idx){
-  if(!list.length||idx<0)return;
-  lbList=list;lbIdx=idx;lbLastFocus=document.activeElement;
-  renderLb();lb.classList.add('on');lock(true);Sound.shutter();
-  $('#lbClose').focus();
-}
-function renderLb(){
-  const p=lbList[lbIdx];
-  const big=(p.src.startsWith('data:')||p.src.startsWith('blob:'))?p.src:p.src.replace('w=900','w=1600').replace('w=420','w=1600');
-  const img=$('#lbImg');img.onerror=()=>__phFail(img);img.dataset.cap=p.cap;img.dataset.cat=p.cat;img.src=big;img.alt=p.cap;
-  $('#lbCap').textContent=p.cap;
-  $('#lbMeta').textContent=`${p.place} • ${p.year}`;
-  $('#lbCount').textContent=`${lbIdx+1} / ${lbList.length}`;
-  $('#lbOpen').href=big;
-  const nx=lbList[(lbIdx+1)%lbList.length];
-  if(nx&&!nx.src.startsWith('data:')){const pre=new Image();pre.src=nx.src.replace('w=900','w=1600')}
-}
-function closeLb(){lb.classList.remove('on');lock(false);if(lbLastFocus)lbLastFocus.focus()}
-function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;renderLb();Sound.shutter()}
-$('#lbClose').addEventListener('click',closeLb);
-$('#lbPrev').addEventListener('click',()=>stepLb(-1));
-$('#lbNext').addEventListener('click',()=>stepLb(1));
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-addEventListener('keydown',e=>{
-  if(lb.classList.contains('on')){
-    if(e.key==='Escape')closeLb();
-    else if(e.key==='ArrowLeft')stepLb(-1);
-    else if(e.key==='ArrowRight')stepLb(1);
-  }else if(e.key==='Escape'){
-    if($('#panel').classList.contains('on'))closePanel();
-    else if($('#navLinks').classList.contains('open'))toggleMenu(false);
-  }
-});
-
-/* ================= CHECKLIST ================= */
-function renderChecks(){
-  $('#checkList').innerHTML=CHECKS.map(c=>{
-    const done=state.checks.has(c.id);
-    return`<button class="ck ${done?'done':''}" data-ck="${c.id}" aria-pressed="${done}">
-      <span class="box">${done?'✓':''}</span><span><b>${c.t}</b><small>${c.d}</small></span></button>`;
-  }).join('');
-  const n=state.checks.size,pct=n/CHECKS.length*100;
-  $('#checkBar').style.width=pct+'%';
-  $('#checkLbl').textContent=`${n}/${CHECKS.length}`;
-  const full=n===CHECKS.length;
-  $('#checkStamp').classList.toggle('on',full);
-  if(full&&!state.checkCelebrated){
-    state.checkCelebrated=true;
-    const r=$('#checkStamp').getBoundingClientRect();
-    Confetti.burst(r.left+r.width/2,r.top+r.height/2,60,{power:9});Sound.chime();
-    toast('Starter pack lengkap — WARGA SIAGA! 🎖️');
-  }
-  if(!full)state.checkCelebrated=false;
-}
-$('#checkList').addEventListener('click',e=>{
-  const b=e.target.closest('[data-ck]');if(!b)return;
-  const id=b.dataset.ck;
-  if(state.checks.has(id))state.checks.delete(id);
-  else{state.checks.add(id);Sound.plink();
-    const r=b.getBoundingClientRect();Confetti.burst(r.left+30,r.top+16,12,{power:4,spread:Math.PI*2})}
-  store.set('wni.check',[...state.checks]);renderChecks();
-});
-
-/* ================= FLIP CARDS ================= */
-$$('.flip-card').forEach(c=>c.addEventListener('click',()=>{
-  c.classList.toggle('flip');c.setAttribute('aria-pressed',c.classList.contains('flip'));Sound.shutter();
-}));
-
-/* ================= KUIS ================= */
-const Quiz=(()=>{
-  const box=$('#quizBox');
-  let idx=0,score=0,answered=false,results=[],best=store.get('wni.quizBest',0);
-  function dots(){return`<span class="q-dots">${QUIZ.map((_,i)=>`<i class="${results[i]===true?'ok':results[i]===false?'no':i===idx?'cur':''}"></i>`).join('')}</span>`}
-  function renderQ(){
-    answered=false;
-    const q=QUIZ[idx];
-    box.innerHTML=`<div class="q-meta"><span>Soal ${idx+1} / ${QUIZ.length}</span>${dots()}</div>
-      <p id="qText">${q.q}</p>
-      <div class="q-opts">${q.o.map((o,i)=>`<button class="q-opt" data-i="${i}"><span class="key">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>
-      <div id="qExp"></div>
-      <div class="q-foot"><span class="q-best">Rekor: ${best}/${QUIZ.length}</span><button class="btn gold hidden" id="qNext">${idx===QUIZ.length-1?'Lihat Hasil 🏁':'Lanjut →'}</button></div>`;
-  }
-  function renderEnd(){
-    const pass=score>=4;
-    if(score>best){best=score;store.set('wni.quizBest',best)}
-    box.innerHTML=`<div class="q-end">
-      <div class="score">${score}/${QUIZ.length}</div>
-      <div class="verdict ${pass?'pass':'fail'}">${pass?'LULUS • WARGA KEHORMATAN 🎖':'HAMPIR! COBA SEKALI LAGI'}</div>
-      <p>${pass?'Pancasila, Garuda, dan Merah Putih sudah di luar kepala. Resmi boleh ikut ronda dan rebutan kerupuk 17-an.':'Tenang — buku ini bisa dibaca ulang. Yang penting semangatnya sudah +62.'}</p>
-      <button class="btn ${pass?'gold':'primary'}" id="qRestart">↺ Main Lagi</button></div>`;
-    if(pass){Confetti.rain(120);Sound.chime();
-      const r=box.getBoundingClientRect();Confetti.burst(r.left+r.width/2,r.top+60,70,{power:10})}
-    else Sound.buzz();
-  }
-  box.addEventListener('click',e=>{
-    const opt=e.target.closest('.q-opt');
-    if(opt&&!answered){
-      answered=true;
-      const i=+opt.dataset.i,q=QUIZ[idx],right=i===q.a;
-      results[idx]=right;if(right)score++;
-      $$('.q-opt',box).forEach((b,bi)=>{
-        b.disabled=true;
-        if(bi===q.a)b.classList.add('right');
-        else if(bi===i&&!right)b.classList.add('wrong');
-      });
-      const ex=$('#qExp');ex.textContent=(right?'✅ Tepat! ':'❌ Belum. ')+q.e;ex.classList.add('on');
-      $('#qNext').classList.remove('hidden');
-      $$('.q-dots i',box)[idx].className=right?'ok':'no';
-      if(right){Sound.plink();const r=opt.getBoundingClientRect();Confetti.burst(r.left+r.width/2,r.top,14,{power:5,spread:Math.PI*2})}
-      else Sound.buzz();
-      return;
-    }
-    if(e.target.closest('#qNext')){idx++;if(idx>=QUIZ.length)renderEnd();else renderQ();return}
-    if(e.target.closest('#qRestart')){idx=0;score=0;results=[];renderQ()}
-  });
-  renderQ();
-})();
-
-/* ================= UCAPAN ================= */
-const wall=$('#wall');
-const AVA_COLORS=['#d90429','#1d6fa5','#2f9e44','#f2b705','#8d0801','#7a0c1e'];
-function allMsgs(){return[...state.userMsgs,...SEED_MSGS].sort((a,b)=>b.ts-a.ts)}
-function noteHTML(m,i){
-  const liked=state.likes.has(m.id);
-  const likes=m.likes+(liked?1:0);
-  const ini=m.name.trim().charAt(0).toUpperCase()||'♥';
-  const col=AVA_COLORS[(m.name.charCodeAt(0)+m.name.length)%AVA_COLORS.length];
-  const rot=((i%5)-2)*.9;
-  const del=m.own?`<button class="del" data-del="${m.id}" aria-label="Hapus ucapan">✕</button>`:'';
-  return`<article class="note ${m.paper||''} ${m.own?'own':''} rv" style="--rot:${rot}deg;--d:${(i%3)*.08}s" data-id="${m.id}">
-    <div class="who"><span class="ava" style="background:${col}">${esc(ini)}</span>
-      <div><div class="nm">${esc(m.name)}</div><div class="rel">${esc(m.rel)}</div></div></div>
-    <p class="txt">${esc(m.txt)}</p>
-    <div class="foot"><span class="time">${relTime(m.ts)}</span>${del}
-      <button class="like ${liked?'liked':''}" data-like="${m.id}" aria-pressed="${liked}" aria-label="Sukai ucapan ${esc(m.name)}">
-        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 8 2.5 4.5 6 4.5c2.2 0 3.7 1.2 6 3.5 2.3-2.3 3.8-3.5 6-3.5 3.5 0 5.5 3.5 4 7.2C19.5 16.3 12 21 12 21z"/></svg>
-        <span>${likes}</span></button></div></article>`;
-}
-function renderWall(popFirst){
-  wall.innerHTML=allMsgs().map(noteHTML).join('');
-  observeRv(wall);
-  if(popFirst&&wall.firstElementChild)wall.firstElementChild.classList.add('pop','in');
-}
-wall.addEventListener('click',e=>{
-  const like=e.target.closest('[data-like]');
-  if(like){
-    const id=like.dataset.like;
-    const um=state.userMsgs.find(m=>m.id===id);
-    if(state.likes.has(id)){state.likes.delete(id);if(um)um.likes=Math.max(0,um.likes-1)}
-    else{state.likes.add(id);if(um)um.likes++;Sound.plink();
-      const r=like.getBoundingClientRect();Confetti.burst(r.left+r.width/2,r.top,10,{power:4,spread:Math.PI*2})}
-    store.set('wni.likes',[...state.likes]);store.set('wni.msgs',state.userMsgs);
-    renderWall();return;
-  }
-  const del=e.target.closest('[data-del]');
-  if(del){
-    const idx=state.userMsgs.findIndex(m=>m.id===del.dataset.del);if(idx<0)return;
-    const[msg]=state.userMsgs.splice(idx,1);store.set('wni.msgs',state.userMsgs);renderWall();
-    toast('Ucapan dihapus.','warn',{label:'Urungkan',fn(){state.userMsgs.splice(idx,0,msg);store.set('wni.msgs',state.userMsgs);renderWall();toast('Ucapan dikembalikan ✨')}});
-  }
-});
-const fText=$('#fText');
-fText.addEventListener('input',()=>{$('#charCount').textContent=fText.value.length;$('#fldText').classList.remove('bad')});
-$('#fName').addEventListener('input',()=>$('#fldName').classList.remove('bad'));
-$('#msgForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('#fName').value.trim(),txt=fText.value.trim();
-  let bad=false;
-  if(name.length<2){$('#fldName').classList.add('bad');bad=true}
-  if(txt.length<4){$('#fldText').classList.add('bad');bad=true}
-  if(bad)return;
-  state.userMsgs.unshift({id:'u'+Date.now(),name,rel:'Tamu',txt,likes:0,ts:Date.now(),paper:['','gold','rose','mint'][Math.floor(Math.random()*4)],own:true});
-  store.set('wni.msgs',state.userMsgs);
-  renderWall(true);
-  const r=$('#msgSubmit').getBoundingClientRect();
-  Confetti.burst(r.left+r.width/2,r.top,46,{power:7});Sound.chime();
-  toast('Ucapanmu terkirim ✨');
-  e.target.reset();$('#charCount').textContent='0';
-});
-
-/* ================= REVEAL / PARALLAX / NAV ================= */
-const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
-function observeRv(root=document){$$('.rv:not(.in)',root).forEach(el=>revealIO.observe(el))}
-let plx=[];
-function refreshPlx(){plx=$$('[data-speed]')}
-const progress=$('#progress'),threadFill=$('#threadFill'),tl=$('#tl'),tlFill=$('#tlFill');
-let ticking=false;
-function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
-function update(){
-  ticking=false;
-  const vh=innerHeight,sc=scrollY;
-  const max=document.documentElement.scrollHeight-vh;
-  const pr=max>0?clamp(sc/max,0,1):0;
-  progress.style.transform=`scaleX(${pr})`;
-  threadFill.style.transform=`scaleY(${pr})`;
-  if(!RM){
-    for(const el of plx){
-      const r=el.getBoundingClientRect();
-      if(r.bottom<-120||r.top>vh+120)continue;
-      const raw=r.top+sc-(el._py||0);
-      const off=(raw+r.height/2-(sc+vh/2))*parseFloat(el.dataset.speed);
-      el._py=off;
-      el.style.transform=`translate3d(0,${off.toFixed(1)}px,0)`;
-    }
-  }
-  const tr=tl.getBoundingClientRect();
-  tlFill.style.transform=`scaleY(${clamp((vh*.6-tr.top)/tr.height,0,1)})`;
-}
-addEventListener('scroll',onScroll,{passive:true});
-addEventListener('resize',onScroll);
-const chapIO=new IntersectionObserver(es=>{
-  es.forEach(en=>{
-    if(!en.isIntersecting)return;
-    $$('.ms').forEach(m=>m.classList.toggle('active',m===en.target));
-    const y=$('#chapBig');
-    if(y.textContent!==en.target.dataset.chap){
-      y.textContent=en.target.dataset.chap;
-      y.classList.remove('swap');void y.offsetWidth;y.classList.add('swap');
-    }
-    $('#chapLbl').textContent=`Babak ${parseInt(en.target.dataset.chap,10)} dari 5`;
-  });
-},{rootMargin:'-42% 0px -42% 0px'});
-$$('.ms').forEach(m=>chapIO.observe(m));
-const navIO=new IntersectionObserver(es=>es.forEach(en=>{
-  if(!en.isIntersecting)return;
-  $$('#navLinks a.nl').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+en.target.id));
-}),{rootMargin:'-40% 0px -55% 0px'});
-['surat','perjalanan','album','bekal','ucapan'].forEach(id=>navIO.observe(document.getElementById(id)));
-function toggleMenu(force){
-  const nl=$('#navLinks'),open=force??!nl.classList.contains('open');
-  nl.classList.toggle('open',open);$('#menuBtn').setAttribute('aria-expanded',open);
-}
-$('#menuBtn').addEventListener('click',()=>toggleMenu());
-$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
-document.addEventListener('click',e=>{if(!e.target.closest('#nav')&&$('#navLinks').classList.contains('open'))toggleMenu(false)});
-$('#cueBtn').addEventListener('click',()=>$('#surat').scrollIntoView({behavior:RM?'auto':'smooth'}));
-
-/* ================= HERO & MEGA ================= */
-$('#sampul').addEventListener('click',e=>{
-  if(e.target.closest('a,button'))return;
-  Confetti.burst(e.clientX,e.clientY,64,{power:9});Sound.pop();Flag.gust(1.8);
-});
-let megaCool=false;
-$('#megaBtn').addEventListener('click',function(){
-  if(megaCool)return;megaCool=true;
-  const b=this,old=b.textContent;b.disabled=true;b.textContent='🎉 Merah Putih berkibar!!';
-  Confetti.rain(190);Sound.chime();Flag.gust(2);
-  Confetti.burst(innerWidth*.25,innerHeight*.6,70,{power:12});
-  setTimeout(()=>Confetti.burst(innerWidth*.75,innerHeight*.55,70,{power:12}),260);
-  setTimeout(()=>{Confetti.burst(innerWidth*.5,innerHeight*.4,90,{power:13});Sound.pop()},520);
-  setTimeout(()=>{b.disabled=false;b.textContent=old;megaCool=false},2600);
-});
-
-/* ================= PANEL ================= */
-const panel=$('#panel'),scrim=$('#scrim');
-function openPanel(){
-  $('#cName').value=state.cfg.name;$('#cTag').value=state.cfg.tagline;
-  panel.classList.add('on');scrim.classList.add('on');lock(true);
-  setTimeout(()=>$('#cName').focus(),380);
-}
-function closePanel(){panel.classList.remove('on');scrim.classList.remove('on');lock(false);$('#fabBtn').focus()}
-$('#fabBtn').addEventListener('click',openPanel);
-$('#closePanel').addEventListener('click',closePanel);
-scrim.addEventListener('click',closePanel);
-[['cName','name'],['cTag','tagline']].forEach(([id,key])=>{
-  $('#'+id).addEventListener('input',e=>{state.cfg[key]=e.target.value||SEED_CFG[key];applyCfg();saveCfg()});
-});
-$('#accentRow').addEventListener('click',e=>{
-  const s=e.target.closest('.swatch');if(!s)return;
-  state.cfg.accent=s.dataset.a;applyCfg();saveCfg();Sound.plink();
-  const r=s.getBoundingClientRect();Confetti.burst(r.left+r.width/2,r.top+r.height/2,18,{power:5,spread:Math.PI*2});
-});
-$('#fileIn').addEventListener('change',async e=>{
-  const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
-  if(!files.length)return;
-  const cap=$('#cCap').value.trim()||'Kenangan baru ✨';
-  let added=0,quotaWarn=false;
-  for(const f of files){
-    if(state.photos.length>=12){toast('Maksimal 12 foto tambahan ya.','warn');break}
-    try{
-      const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)});
-      const small=await new Promise((res,rej)=>{
-        const img=new Image();
-        img.onload=()=>{
-          const mx=1000,k=Math.min(1,mx/Math.max(img.width,img.height));
-          const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
-          const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(img,0,0,cv.width,cv.height);
-          res(cv.toDataURL('image/jpeg',.82));
-        };
-        img.onerror=rej;img.src=data;
-      });
-      state.photos.push({id:'up'+Date.now()+added,src:small,cap,cat:'momen',year:2026,place:'Kenangan baru',
-        rot:+(((added%5)-2)*1.3).toFixed(1),ratio:['r45','r11','r34'][added%3],speed:[.06,-.05,.08][added%3],uploaded:true});
-      added++;
-    }catch(err){toast('Ada foto yang gagal dibaca.','warn')}
-  }
-  if(added){
-    if(!store.set('wni.photos',state.photos))quotaWarn=true;
-    renderGallery();Sound.chime();
-    Confetti.burst(innerWidth-70,innerHeight-70,40,{power:8});
-    toast(`${added} foto masuk album 📸${quotaWarn?' (sesi ini saja — penyimpanan penuh)':''}`,quotaWarn?'warn':'success');
-    $('#album').scrollIntoView({behavior:RM?'auto':'smooth'});
-  }
-  e.target.value='';
-});
-function shareUrl(){
-  const base=location.href.split(/[?#]/)[0],c=state.cfg;
-  return`${base}?n=${encodeURIComponent(c.name)}&t=${encodeURIComponent(c.tagline)}&a=${c.accent}`;
-}
-async function doShare(){
-  const url=shareUrl();
-  try{await navigator.clipboard.writeText(url);toast('Tautan buku disalin 🔗')}
-  catch(e){
-    try{
-      const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
-      document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
-      toast('Tautan buku disalin 🔗');
-    }catch(e2){window.prompt('Salin tautan ini:',url)}
-  }
-}
-$('#shareBtn').addEventListener('click',doShare);
-$('#shareBtn2').addEventListener('click',doShare);
-$('#resetBtn').addEventListener('click',()=>{
-  ['wni.cfg','wni.photos','wni.msgs','wni.likes','wni.check','wni.quizBest'].forEach(store.del);
-  state.cfg={...SEED_CFG};state.photos=[];state.userMsgs=[];state.likes=new Set();state.checks=new Set();state.checkCelebrated=false;
-  applyCfg();renderGallery();renderWall();renderChecks();
-  $('#cName').value=state.cfg.name;$('#cTag').value=state.cfg.tagline;
-  toast('Kembali ke contoh awal ↺','info');
-});
-
-/* ================= INIT ================= */
-applyCfg();
-renderGallery();
-renderWall();
-renderChecks();
-refreshPlx();
-observeRv();
-update();
-requestAnimationFrame(()=>{
-  document.body.classList.add('ready');
-  setTimeout(()=>$('#stamp').classList.add('on'),1150);
-  if(!RM)setTimeout(()=>Confetti.burst(innerWidth/2,innerHeight*.3,90,{power:11}),1000);
-});
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
